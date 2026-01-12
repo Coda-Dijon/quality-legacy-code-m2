@@ -1,0 +1,83 @@
+﻿using JurassicCode.Db2;
+
+namespace JurassicCode;
+
+using System;
+using System.Collections.Generic;
+
+public interface IParkService
+{
+    void AddZone(string name, bool isOpen);
+    void AddDinosaurToZone(string zoneName, Dinosaur dinosaur);
+    void MoveDinosaur(string fromZoneName, string toZoneName, string dinosaurName);
+    IEnumerable<Dinosaur> GetDinosaursInZone(string zoneName);
+}
+
+public class ParkService : IParkService
+{
+    public ParkService()
+    {
+        DataAccessLayer.Init();
+    }
+
+    public void AddZone(string name, bool isOpen)
+    {
+        DataAccessLayer.SaveZone(new Zone { Name = name, IsOpen = isOpen });
+    }
+    
+    public void AddDinosaurToZone(string zoneName, Dinosaur dinosaur)
+    {
+        var dinosaurEntity = new Entities.DinosaurEntity
+        {
+            CodeName = dinosaur.Name,
+            Species = dinosaur.Species,
+            IsVegan = !dinosaur.IsCarnivorous
+        };
+        DataAccessLayer.SaveDinosaur(zoneName, dinosaurEntity);
+    }
+
+    public void MoveDinosaur(string fromZoneName, string toZoneName, string dinosaurName)
+    {
+        var fromZone = DataAccessLayer.GetZone(fromZoneName);
+        var toZone = DataAccessLayer.GetZone(toZoneName);
+
+        if (fromZone != null && toZone != null)
+        {
+            for (int j = 0; j < fromZone.DinosaurCodes.Count; j++)
+            {
+                if (fromZone.DinosaurCodes[j] == dinosaurName)
+                {
+                    fromZone.DinosaurCodes.RemoveAt(j);
+                    break;
+                }
+            }
+            
+            toZone.DinosaurCodes.Add(dinosaurName);
+        }
+        else
+        {
+            throw new Exception("Zones do not exist.");
+        }
+    }
+
+    public IEnumerable<Dinosaur> GetDinosaursInZone(string zoneName)
+    {
+        foreach (var zone in DataAccessLayer._db.Zones)
+        {
+            if (zone.Value.ZoneCode == zoneName)
+            {
+                var dinosaursInZone = DataAccessLayer.GetDinosaurs(zoneName);
+
+                foreach (var dino in dinosaursInZone)
+                {
+                    yield return new Dinosaur
+                    {
+                        Name = dino.CodeName,
+                        Species = dino.Species,
+                        IsCarnivorous = !dino.IsVegan
+                    };
+                }
+            }
+        }
+    }
+}

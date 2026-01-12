@@ -1,0 +1,19 @@
+# .NET
+bin/
+obj/
+*.user
+TestResults/
+StrykerOutput/
+coverage/
+
+# Front
+node_modules/
+dist/
+
+# IDE et OS
+.idea/
+.vs/
+.DS_Store
+
+# Approval Testing
+*.received.*
