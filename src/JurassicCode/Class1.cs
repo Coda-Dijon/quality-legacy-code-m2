@@ -31,13 +31,28 @@ public class ParkService : IParkService
     
     public void AddDinosaurToZone(string zoneName, Dinosaur dinosaur)
     {
-        var dinosaurEntity = new Entities.DinosaurEntity
+        bool zoneFound = false;
+        for (int i = 0; i < DataAccessLayer._db.Zones.Count; i++)
         {
-            CodeName = dinosaur.Name,
-            Species = dinosaur.Species,
-            IsVegan = !dinosaur.IsCarnivorous
-        };
-        DataAccessLayer.SaveDinosaur(zoneName, dinosaurEntity);
+            if (DataAccessLayer._db.Zones.ElementAt(i).Value.ZoneCode == zoneName)
+            {
+                var dinosaurEntity = new Entities.DinosaurEntity
+                {
+                    CodeName = dinosaur.Name,
+                    Species = dinosaur.Species,
+                    IsVegan = !dinosaur.IsCarnivorous
+                };
+                DataAccessLayer.SaveDinosaur(zoneName, dinosaurEntity);
+                Console.WriteLine("DEBUG add " + dinosaur.Name);
+                
+                zoneFound = true;
+                break;
+            }
+        }
+        if (!zoneFound)
+        {
+            throw new Exception("Zone does not exist.");
+        }
     }
 
     public void MoveDinosaur(string fromZoneName, string toZoneName, string dinosaurName)
