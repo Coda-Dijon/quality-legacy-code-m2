@@ -7,6 +7,7 @@ public class Entities
         public string CodeName { get; set; }
         public string Species { get; set; }
         public bool IsVegan { get; set; }
+        public string? HealthStatus { get; set; }
     }
 
     public class ZoneEntity
