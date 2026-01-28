@@ -8,6 +8,7 @@ public class Entities
         public string Species { get; set; }
         public bool IsVegan { get; set; }
         public string? HealthStatus { get; set; }
+        public DateTime FeedingTime { get; set; }
     }
 
     public class ZoneEntity

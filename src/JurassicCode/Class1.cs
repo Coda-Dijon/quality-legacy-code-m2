@@ -41,7 +41,8 @@ public class ParkService : IParkService
                     CodeName = dinosaur.Name,
                     Species = dinosaur.Species,
                     IsVegan = !dinosaur.IsCarnivorous,
-                    HealthStatus = dinosaur.IsSick ? "Sick" : null
+                    HealthStatus = dinosaur.IsSick ? "Sick" : null,
+                    FeedingTime = dinosaur.LastFed
                 };
                 DataAccessLayer.SaveDinosaur(zoneName, dinosaurEntity);
                 Console.WriteLine("DEBUG add " + dinosaur.Name);
@@ -95,7 +96,8 @@ public class ParkService : IParkService
                         Name = dino.CodeName,
                         Species = dino.Species,
                         IsCarnivorous = !dino.IsVegan,
-                        IsSick = dino.HealthStatus != null
+                        IsSick = dino.HealthStatus != null,
+                        LastFed = dino.FeedingTime
                     };
                 }
             }
