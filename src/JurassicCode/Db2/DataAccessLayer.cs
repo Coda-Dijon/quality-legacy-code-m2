@@ -5,6 +5,7 @@ namespace JurassicCode.Db2;
 public static class DataAccessLayer
 {
     public static Database _db;
+    public static void Init(Database db) => _db = db;
     
     public static void Init() => _db = new Database();
     
