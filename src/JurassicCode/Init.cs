@@ -1,0 +1,101 @@
+namespace JurassicCode;
+
+public partial class ParkService
+{
+    private void Init()
+    {
+        AddZone("Ismaloya Mountains", true);
+        AddZone("Western Ridge", true);
+
+        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        {
+            Name = "Rexy",
+            Species = "T-Rex",
+            IsCarnivorous = true,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        {
+            Name = "Bucky",
+            Species = "Triceratops",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        {
+            Name = "Echo",
+            Species = "Velociraptor",
+            IsCarnivorous = true,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        {
+            Name = "Brachio",
+            Species = "Brachiosaurus",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        {
+            Name = "Dilo",
+            Species = "Dilophosaurus",
+            IsCarnivorous = true,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        {
+            Name = "Ptera",
+            Species = "Pteranodon",
+            IsCarnivorous = true,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        {
+            Name = "Compys",
+            Species = "Compsognathus",
+            IsCarnivorous = true,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        {
+            Name = "Stego",
+            Species = "Stegosaurus",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+
+        AddDinosaurToZone("Western Ridge", new Dinosaur
+        {
+            Name = "Blue",
+            Species = "Velociraptor",
+            IsCarnivorous = true,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Western Ridge", new Dinosaur
+        {
+            Name = "Charlie",
+            Species = "Velociraptor",
+            IsCarnivorous = true,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Western Ridge", new Dinosaur
+        {
+            Name = "Anky",
+            Species = "Ankylosaurus",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+
+    }
+}

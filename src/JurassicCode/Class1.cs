@@ -13,11 +13,12 @@ public interface IParkService
     IEnumerable<Dinosaur> GetDinosaursInZone(string zoneName);
 }
 
-public class ParkService : IParkService
+public partial class ParkService : IParkService
 {
     public ParkService()
     {
         DataAccessLayer.Init();
+        Init();
     }
 
     public void AddZone(string name, bool isOpen)
