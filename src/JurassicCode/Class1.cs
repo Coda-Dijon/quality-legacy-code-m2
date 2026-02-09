@@ -60,8 +60,20 @@ public partial class ParkService : IParkService
 
     public void MoveDinosaur(string fromZoneName, string toZoneName, string dinosaurName)
     {
-        var fromZone = DataAccessLayer.GetZone(fromZoneName);
-        var toZone = DataAccessLayer.GetZone(toZoneName);
+        Entities.ZoneEntity fromZone = null;
+        Entities.ZoneEntity toZone = null;
+
+        for (int i = 0; i < DataAccessLayer._db.Zones.Count; i++)
+        {
+            if (DataAccessLayer._db.Zones.ElementAt(i).Key == fromZoneName)
+            {
+                fromZone = DataAccessLayer._db.Zones.ElementAt(i).Value;
+            }
+            if (DataAccessLayer._db.Zones.ElementAt(i).Key == toZoneName)
+            {
+                toZone = DataAccessLayer._db.Zones.ElementAt(i).Value;
+            }
+        }
 
         if (fromZone != null && toZone != null)
         {
