@@ -10,6 +10,7 @@ public interface IParkService
     void AddZone(string name, bool isOpen);
     void AddDinosaurToZone(string zoneName, Dinosaur dinosaur);
     void MoveDinosaur(string fromZoneName, string toZoneName, string dinosaurName);
+    void ToggleZone(string zoneName);
     IEnumerable<Dinosaur> GetDinosaursInZone(string zoneName);
 }
 
@@ -91,6 +92,17 @@ public partial class ParkService : IParkService
         else
         {
             throw new Exception("Zones do not exist.");
+        }
+    }
+
+    public void ToggleZone(string zoneName)
+    {
+        for (int i = 0; i < DataAccessLayer._db.Zones.Count; i++)
+        {
+            if (DataAccessLayer._db.Zones.ElementAt(i).Value.ZoneCode == zoneName)
+            {
+                DataAccessLayer._db.Zones.ElementAt(i).Value.AccessStatus = !DataAccessLayer._db.Zones.ElementAt(i).Value.AccessStatus;
+            }
         }
     }
 

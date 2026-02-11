@@ -54,6 +54,20 @@ public class ParkController : ControllerBase
         }
     }
 
+    [HttpPost("ToggleZone")]
+    public IActionResult ToggleZone([FromBody] ZoneToggleRequest request)
+    {
+        try
+        {
+            _parkService.ToggleZone(request.ZoneName);
+            return Ok("Zone toggled successfully.");
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500);
+        }
+    }
+
     [HttpPost("GetDinosaursInZone")]
     public IActionResult GetDinosaursInZone([FromBody] ZoneRequest request)
     {
