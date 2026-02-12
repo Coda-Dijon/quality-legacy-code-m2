@@ -36,7 +36,7 @@ public partial class ParkService : IParkService
         bool zoneFound = false;
         for (int i = 0; i < DataAccessLayer._db.Zones.Count; i++)
         {
-            if (DataAccessLayer._db.Zones.ElementAt(i).Value.ZoneCode == zoneName)
+            if (DataAccessLayer._db.Zones.ElementAt(i).Value.ZoneCode == zoneName && DataAccessLayer._db.Zones.ElementAt(i).Value.AccessStatus == true)
             {
                 var dinosaurEntity = new Entities.DinosaurEntity
                 {
@@ -55,7 +55,7 @@ public partial class ParkService : IParkService
         }
         if (!zoneFound)
         {
-            throw new Exception("Zone does not exist.");
+            throw new Exception("Zone is closed or does not exist.");
         }
     }
 
@@ -70,7 +70,7 @@ public partial class ParkService : IParkService
             {
                 fromZone = DataAccessLayer._db.Zones.ElementAt(i).Value;
             }
-            if (DataAccessLayer._db.Zones.ElementAt(i).Key == toZoneName)
+            if (DataAccessLayer._db.Zones.ElementAt(i).Key == toZoneName && DataAccessLayer._db.Zones.ElementAt(i).Value.AccessStatus == true)
             {
                 toZone = DataAccessLayer._db.Zones.ElementAt(i).Value;
             }
@@ -91,7 +91,7 @@ public partial class ParkService : IParkService
         }
         else
         {
-            throw new Exception("Zones do not exist.");
+            throw new Exception("Zones are closed or do not exist.");
         }
     }
 
