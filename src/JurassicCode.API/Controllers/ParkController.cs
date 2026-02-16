@@ -8,9 +8,9 @@ namespace JurassicCode.API.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-public class ParkController : ControllerBase
+public class ParkController(ParkService parkService) : ControllerBase
 {
-    private readonly IParkService _parkService = new ParkService();
+    private readonly IParkService _parkService = parkService;
 
     [HttpPost("AddZone")]
     public IActionResult AddZone([FromBody] ZoneRequest request)
