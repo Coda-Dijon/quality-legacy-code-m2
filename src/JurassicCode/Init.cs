@@ -96,6 +96,38 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
+        AddDinosaurToZone("Western Ridge", new Dinosaur
+        {
+            Name = "Spino",
+            Species = "Spinosaurus",
+            IsCarnivorous = true,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Western Ridge", new Dinosaur
+        {
+            Name = "Cory",
+            Species = "Corythosaurus",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Western Ridge", new Dinosaur
+        {
+            Name = "Carno",
+            Species = "Carnotaurus",
+            IsCarnivorous = true,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Western Ridge", new Dinosaur
+        {
+            Name = "Iggy",
+            Species = "Iguanodon",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
 
     }
 }
