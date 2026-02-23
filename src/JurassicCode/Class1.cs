@@ -11,6 +11,7 @@ public interface IParkService
     void AddDinosaurToZone(string zoneName, Dinosaur dinosaur);
     void MoveDinosaur(string fromZoneName, string toZoneName, string dinosaurName);
     void ToggleZone(string zoneName);
+    bool CanSpeciesCoexist(string species1, string species2);
     IEnumerable<Dinosaur> GetDinosaursInZone(string zoneName);
 }
 
@@ -104,6 +105,11 @@ public partial class ParkService : IParkService
                 DataAccessLayer._db.Zones.ElementAt(i).Value.AccessStatus = !DataAccessLayer._db.Zones.ElementAt(i).Value.AccessStatus;
             }
         }
+    }
+
+    public bool CanSpeciesCoexist(string species1, string species2)
+    {
+        return species1 != "T-Rex" && species2 != "T-Rex";
     }
 
     public IEnumerable<Dinosaur> GetDinosaursInZone(string zoneName)

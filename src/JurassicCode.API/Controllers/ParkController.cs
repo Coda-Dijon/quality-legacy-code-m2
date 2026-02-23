@@ -68,6 +68,20 @@ public class ParkController(ParkService parkService) : ControllerBase
         }
     }
 
+    [HttpPost("CanSpeciesCoexist")]
+    public IActionResult CanSpeciesCoexist([FromBody] SpeciesCoexistRequest request)
+    {
+        try
+        {
+            bool canCoexist = _parkService.CanSpeciesCoexist(request.Species1, request.Species2);
+            return Ok(canCoexist);
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500);
+        }
+    }
+
     [HttpPost("GetDinosaursInZone")]
     public IActionResult GetDinosaursInZone([FromBody] ZoneRequest request)
     {
