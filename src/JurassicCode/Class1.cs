@@ -109,7 +109,12 @@ public partial class ParkService : IParkService
 
     public bool CanSpeciesCoexist(string species1, string species2)
     {
-        return species1 != "T-Rex" && species2 != "T-Rex";
+        int compatibilityScore = 0;
+        if (species1 == "T-Rex" || species2 == "T-Rex")
+        {
+            compatibilityScore -= 20;
+        }
+        return compatibilityScore >= 0;
     }
 
     public IEnumerable<Dinosaur> GetDinosaursInZone(string zoneName)
