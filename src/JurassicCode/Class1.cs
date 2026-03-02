@@ -114,6 +114,10 @@ public partial class ParkService : IParkService
         {
             compatibilityScore -= 20;
         }
+        if (species1 == "Velociraptor" || species2 == "Velociraptor")
+        {
+            compatibilityScore -= 20;
+        }
         return compatibilityScore >= 0;
     }
 
