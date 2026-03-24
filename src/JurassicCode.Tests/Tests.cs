@@ -1,0 +1,57 @@
+using FluentAssertions;
+using JurassicCode.Db2;
+using Xunit;
+
+namespace JurassicCode.Tests
+{
+    public class ParkServiceTests
+    {
+        private readonly ParkService _parkService;
+
+        public ParkServiceTests()
+        {
+            _parkService = new ParkService();
+        }
+
+        [Fact]
+        public void TestAddAndMoveDinosaursWithZoneToggle()
+        {
+            DataAccessLayer.Init(new Database());
+            _parkService.AddZone("Test Zone 1", true);
+            _parkService.AddZone("Test Zone 2", false);
+            
+            // Add dinosaurs to zones and test moving them around
+            _parkService.AddDinosaurToZone("Test Zone 1", new Dinosaur { Name = "TestDino1", Species = "T-Rex", IsCarnivorous = true });
+            _parkService.AddDinosaurToZone("Test Zone 1", new Dinosaur { Name = "TestDino2", Species = "Velociraptor", IsCarnivorous = true });
+
+            // Test moving a dinosaur to a closed zone (should fail)
+            Action moveToClosedZone = () => _parkService.MoveDinosaur("Test Zone 1", "Test Zone 3", "TestDino1");
+            moveToClosedZone.Should().Throw<Exception>().WithMessage("Zones are closed or do not exist.");
+
+            // Open the second zone and move the dinosaur
+            _parkService.ToggleZone("Test Zone 2");
+            _parkService.MoveDinosaur("Test Zone 1", "Test Zone 2", "TestDino1");
+
+            // Verify the dinosaur was moved
+            var zone2Dinosaurs = _parkService.GetDinosaursInZone("Test Zone 2");
+            zone2Dinosaurs.Should().Contain(d => d.Name == "TestDino1");
+
+            // Verify the dinosaur was removed from the first zone
+            var zone1Dinosaurs = _parkService.GetDinosaursInZone("Test Zone 1");
+            zone1Dinosaurs.Should().NotContain(d => d.Name == "TestDino1");
+
+            // Test coexistence logic (should fail for T-Rex and Velociraptor)
+            bool canCoexist = _parkService.CanSpeciesCoexist("T-Rex", "Velociraptor");
+            canCoexist.Should().BeFalse();
+
+            // Test coexistence logic (should pass for Triceratops and Velociraptor)
+            canCoexist = _parkService.CanSpeciesCoexist("Triceratops", "Velociraptor");
+            canCoexist.Should().BeTrue();
+
+            // Test adding a dinosaur to a closed zone (should fail)
+            _parkService.ToggleZone("Test Zone 1");
+            Action addToClosedZone = () => _parkService.AddDinosaurToZone("Test Zone 1", new Dinosaur { Name = "TestDino3", Species = "Triceratops", IsCarnivorous = false });
+            addToClosedZone.Should().Throw<Exception>().WithMessage("Zone is closed or does not exist.");
+        }
+    }
+}
