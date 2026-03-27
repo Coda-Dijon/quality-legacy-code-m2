@@ -26,7 +26,7 @@ namespace JurassicCode.API
                 options.AddPolicy("AllowReactApp",
                     builder =>
                     {
-                        builder.WithOrigins("http://localhost:3000")
+                        builder.WithOrigins("http://localhost:3000", "http://localhost:5173")
                             .AllowAnyMethod()
                             .AllowAnyHeader();
                     });
