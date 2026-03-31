@@ -99,6 +99,12 @@ const Dinosaurs: React.FC = () => {
       }));
   });
   
+  // Get total counts
+  const totalDinosaurs = zones.reduce((acc, zone) => acc + zone.dinosaurs.length, 0);
+  const carnivores = zones.reduce((acc, zone) => acc + zone.dinosaurs.filter(d => d.isCarnivorous).length, 0);
+  const herbivores = zones.reduce((acc, zone) => acc + zone.dinosaurs.filter(d => !d.isCarnivorous).length, 0);
+  const sickDinosaurs = zones.reduce((acc, zone) => acc + zone.dinosaurs.filter(d => d.isSick).length, 0);
+  
   return (
     <Layout>
       <PageHeader>
@@ -140,6 +146,24 @@ const Dinosaurs: React.FC = () => {
             <p>Loading dinosaurs...</p>
           ) : (
             <>
+              <Card style={{ marginBottom: '24px' }}>
+                <h3>Population Overview</h3>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', marginTop: '10px' }}>
+                  <div>
+                    <strong>Total:</strong> {totalDinosaurs} dinosaurs
+                  </div>
+                  <div>
+                    <strong>Carnivores:</strong> {carnivores} ({Math.round(carnivores/totalDinosaurs*100)}%)
+                  </div>
+                  <div>
+                    <strong>Herbivores:</strong> {herbivores} ({Math.round(herbivores/totalDinosaurs*100)}%)
+                  </div>
+                  <div>
+                    <strong>Sick:</strong> {sickDinosaurs} ({Math.round(sickDinosaurs/totalDinosaurs*100)}%)
+                  </div>
+                </div>
+              </Card>
+              
               <Card style={{ marginBottom: '24px' }}>
                 <h3>Filter Dinosaurs</h3>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px', marginTop: '16px' }}>
