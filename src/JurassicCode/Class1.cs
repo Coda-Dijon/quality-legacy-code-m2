@@ -146,7 +146,9 @@ public partial class ParkService : IParkService
                         LastFed = dino.FeedingTime
                     };
                 }
+                yield break;
             }
         }
+        throw new Exception("Zone does not exist.");
     }
 }
