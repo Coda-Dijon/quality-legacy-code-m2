@@ -49,6 +49,22 @@ public partial class ParkService
         });
         AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
         {
+            Name = "Para",
+            Species = "Parasaurolophus",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        {
+            Name = "Galli",
+            Species = "Gallimimus",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        {
             Name = "Ptera",
             Species = "Pteranodon",
             IsCarnivorous = true,
@@ -124,6 +140,22 @@ public partial class ParkService
         {
             Name = "Iggy",
             Species = "Iguanodon",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Western Ridge", new Dinosaur
+        {
+            Name = "Mamenchi",
+            Species = "Mamenchisaurus",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Western Ridge", new Dinosaur
+        {
+            Name = "Edmonto",
+            Species = "Edmontosaurus",
             IsCarnivorous = false,
             IsSick = false,
             LastFed = DateTime.Now
