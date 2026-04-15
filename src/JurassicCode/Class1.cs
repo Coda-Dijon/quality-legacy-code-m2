@@ -105,6 +105,7 @@ public partial class ParkService : IParkService
             if (DataAccessLayer._db.Zones.ElementAt(i).Value.ZoneCode == zoneName)
             {
                 DataAccessLayer._db.Zones.ElementAt(i).Value.AccessStatus = !DataAccessLayer._db.Zones.ElementAt(i).Value.AccessStatus;
+                break;
             }
         }
     }
