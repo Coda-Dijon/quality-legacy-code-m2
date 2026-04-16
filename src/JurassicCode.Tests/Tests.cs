@@ -53,5 +53,27 @@ namespace JurassicCode.Tests
             Action addToClosedZone = () => _parkService.AddDinosaurToZone("Test Zone 1", new Dinosaur { Name = "TestDino3", Species = "Triceratops", IsCarnivorous = false });
             addToClosedZone.Should().Throw<Exception>().WithMessage("Zone is closed or does not exist.");
         }
+
+        [Fact]
+        public void TestZoneToggleAndDinosaurCount()
+        {
+            DataAccessLayer.Init(new Database());
+            _parkService.AddZone("Test Zone 1", true);
+            _parkService.AddZone("Test Zone 2", false);
+
+            // Toggle zones and check dinosaur counts
+            _parkService.ToggleZone("Test Zone 2");
+
+            // Add dinosaurs to both zones
+            _parkService.AddDinosaurToZone("Test Zone 1", new Dinosaur { Name = "DinoA", Species = "Brachiosaurus", IsCarnivorous = false });
+            _parkService.AddDinosaurToZone("Test Zone 2", new Dinosaur { Name = "DinoB", Species = "Stegosaurus", IsCarnivorous = false });
+
+            // Verify dinosaur counts
+            var zone1Dinosaurs = _parkService.GetDinosaursInZone("Test Zone 1");
+            zone1Dinosaurs.Should().HaveCount(1);
+
+            var zone2Dinosaurs = _parkService.GetDinosaursInZone("Test Zone 2");
+            zone2Dinosaurs.Should().HaveCount(1); 
+        }
     }
 }
