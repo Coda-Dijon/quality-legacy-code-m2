@@ -21,9 +21,11 @@ const Dinosaurs: React.FC = () => {
   const [filter, setFilter] = useState<{
     zone: string;
     dietType: 'all' | 'carnivore' | 'herbivore';
+    healthStatus: 'all' | 'healthy' | 'sick';
   }>({
     zone: 'all',
-    dietType: 'all'
+    dietType: 'all',
+    healthStatus: 'all'
   });
   
   const client = new JurassicParkClient();
@@ -90,6 +92,10 @@ const Dinosaurs: React.FC = () => {
         // Filter by diet type
         if (filter.dietType === 'carnivore' && !dino.isCarnivorous) return false;
         if (filter.dietType === 'herbivore' && dino.isCarnivorous) return false;
+        
+        // Filter by health status
+        if (filter.healthStatus === 'sick' && !dino.isSick) return false;
+        if (filter.healthStatus === 'healthy' && dino.isSick) return false;
         
         return true;
       })
@@ -193,6 +199,19 @@ const Dinosaurs: React.FC = () => {
                       <option value="all">All Types</option>
                       <option value="carnivore">Carnivores Only</option>
                       <option value="herbivore">Herbivores Only</option>
+                    </Select>
+                  </FormGroup>
+                  
+                  <FormGroup style={{ minWidth: '200px' }}>
+                    <Label htmlFor="healthFilter">Health Status</Label>
+                    <Select
+                      id="healthFilter"
+                      value={filter.healthStatus}
+                      onChange={(e) => setFilter({...filter, healthStatus: e.target.value as any})}
+                    >
+                      <option value="all">All Statuses</option>
+                      <option value="healthy">Healthy Only</option>
+                      <option value="sick">Sick Only</option>
                     </Select>
                   </FormGroup>
                 </div>
