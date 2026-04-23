@@ -119,7 +119,7 @@ public partial class ParkService : IParkService
         }
         if (species1 == "Velociraptor" || species2 == "Velociraptor")
         {
-            compatibilityScore -= 4;
+            compatibilityScore -= 5;
         }
         if (species1 == "Triceratops" || species2 == "Triceratops")
         {
