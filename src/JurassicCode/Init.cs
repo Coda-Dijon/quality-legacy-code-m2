@@ -6,6 +6,7 @@ public partial class ParkService
     {
         AddZone("Ismaloya Mountains", true);
         AddZone("Western Ridge", true);
+        AddZone("Eastern Ridge", true);
 
         AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
         {
@@ -161,5 +162,93 @@ public partial class ParkService
             LastFed = DateTime.Now
         });
 
+        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        {
+            Name = "Ducky",
+            Species = "Triceratops",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        {
+            Name = "Apatos",
+            Species = "Apatosaurus",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        {
+            Name = "Allo",
+            Species = "Allosaurus",
+            IsCarnivorous = true,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        {
+            Name = "Diplo",
+            Species = "Diplodocus",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        {
+            Name = "Pachy",
+            Species = "Pachycephalosaurus",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        {
+            Name = "Styra",
+            Species = "Styracosaurus",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        {
+            Name = "Tylo",
+            Species = "Tylosaurus",
+            IsCarnivorous = true,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        {
+            Name = "Cerato",
+            Species = "Ceratosaurus",
+            IsCarnivorous = true,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        {
+            Name = "Hadro",
+            Species = "Hadrosaurus",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        {
+            Name = "Megalo",
+            Species = "Megalosaurus",
+            IsCarnivorous = true,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        {
+            Name = "Ornitho",
+            Species = "Ornithomimus",
+            IsCarnivorous = false,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
     }
 }
