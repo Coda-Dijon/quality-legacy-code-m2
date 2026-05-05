@@ -22,7 +22,7 @@ public class ParkController(ParkService parkService) : ControllerBase
         }
         catch (Exception ex)
         {
-            return StatusCode(500);
+            return StatusCode(500, $"Error adding zone: {ex.Message}");
         }
     }
 
@@ -36,7 +36,7 @@ public class ParkController(ParkService parkService) : ControllerBase
         }
         catch (Exception ex)
         {
-            return StatusCode(500);
+            return StatusCode(500, $"Error adding dinosaur to zone: {ex.Message}");
         }
     }
 
@@ -50,7 +50,7 @@ public class ParkController(ParkService parkService) : ControllerBase
         }
         catch (Exception ex)
         {
-            return StatusCode(500);
+            return StatusCode(500, $"Error moving dinosaur: {ex.Message}");
         }
     }
 
@@ -64,7 +64,7 @@ public class ParkController(ParkService parkService) : ControllerBase
         }
         catch (Exception ex)
         {
-            return StatusCode(500);
+            return StatusCode(500, $"Error toggling zone: {ex.Message}");
         }
     }
 
@@ -78,7 +78,7 @@ public class ParkController(ParkService parkService) : ControllerBase
         }
         catch (Exception ex)
         {
-            return StatusCode(500);
+            return StatusCode(500, $"Error determining species coexistence: {ex.Message}");
         }
     }
 
@@ -92,7 +92,7 @@ public class ParkController(ParkService parkService) : ControllerBase
         }
         catch (Exception ex)
         {
-            return StatusCode(500);
+            return StatusCode(500, $"Error retrieving dinosaurs: {ex.Message}");
         }
     }
 }
