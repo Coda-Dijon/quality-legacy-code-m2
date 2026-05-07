@@ -28,7 +28,10 @@ public partial class ParkService : IParkService
         foreach (var zone in DataAccessLayer._db.Zones)
         { if (name != null)
             {
-                if (zone.Value.ZoneCode == name) { throw new Exception("Zone already exists."); }
+                if (zone.Value.ZoneCode != null)
+                {
+                    if (zone.Value.ZoneCode == name) { throw new Exception("Zone already exists."); }
+                }
             }
         } 
         DataAccessLayer.SaveZone(new Zone { Name = name, IsOpen = isOpen });
