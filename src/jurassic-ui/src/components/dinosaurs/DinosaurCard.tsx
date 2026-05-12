@@ -17,7 +17,7 @@ const DinosaurCard: React.FC<DinosaurCardProps> = ({ dinosaur, onMove }) => {
   let statusColor = '#4caf50';
   
   if (hoursElapsed > 12) {
-    feedingStatus = 'To feed';
+    feedingStatus = 'Hungry';
     statusColor = '#ff9800';
   }
   
