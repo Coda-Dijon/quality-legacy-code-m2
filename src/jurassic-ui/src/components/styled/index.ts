@@ -30,7 +30,7 @@ export const Button = styled.button<ButtonProps>`
     background-color: ${props => props.color === 'danger' 
       ? '#d32f2f' 
       : props.color === 'success' 
-        ? '#2e7d32' 
+        ? '#388e3c' 
         : '#124020'};
   }
   
