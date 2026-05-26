@@ -29,7 +29,7 @@ public static class DataAccessLayer
     {
         if (_db.Zones.TryGetValue(zoneCode, out var zone))
         {
-            Database.Dinosaurs(_db)[dinosaur.CodeName] = dinosaur;
+            Database.Dinosaurs(_db).Add(dinosaur.CodeName, dinosaur);
             zone.DinosaurCodes.Add(dinosaur.CodeName);
         }
     }
