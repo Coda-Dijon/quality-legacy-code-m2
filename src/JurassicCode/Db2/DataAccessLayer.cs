@@ -38,7 +38,7 @@ public static class DataAccessLayer
     {
         if (_db.Zones.TryGetValue(zoneCode, out var zone))
         {
-            return zone.DinosaurCodes.Select(code => Database.Dinosaurs(_db)[code]).ToList();
+            return zone.DinosaurCodes.Select(code => new Entities.DinosaurEntity { CodeName = code }).ToList();
         }
         return new List<Entities.DinosaurEntity>();
     }
