@@ -84,16 +84,21 @@ public partial class ParkService : IParkService
 
         if (fromZone != null && toZone != null)
         {
+            string dinosaur = null;
             for (int j = 0; j < fromZone.DinosaurCodes.Count; j++)
             {
                 if (fromZone.DinosaurCodes[j] == dinosaurName)
                 {
+                    dinosaur = fromZone.DinosaurCodes[j];
                     fromZone.DinosaurCodes.RemoveAt(j);
                     break;
                 }
             }
             
-            toZone.DinosaurCodes.Add(dinosaurName);
+            if (dinosaur != null)
+            {
+                toZone.DinosaurCodes.Add(dinosaur);
+            }
         }
         else
         {
