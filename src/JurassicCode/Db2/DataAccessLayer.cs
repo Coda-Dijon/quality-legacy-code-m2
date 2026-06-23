@@ -42,4 +42,10 @@ public static class DataAccessLayer
         }
         return new List<Entities.DinosaurEntity>();
     }
+    
+    public static Entities.DinosaurEntity GetDinosaurByName(string dinoCode)
+    {
+        Database.Dinosaurs(_db).TryGetValue(dinoCode, out var dino);
+        return dino;
+    }
 }

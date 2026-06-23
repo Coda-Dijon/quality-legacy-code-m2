@@ -12,6 +12,20 @@ public class ParkController(ParkService parkService) : ControllerBase
 {
     private readonly IParkService _parkService = parkService;
 
+    [HttpGet("GetAllZones")]
+    public IActionResult GetAllZones()
+    {
+        try
+        {
+            var zones = _parkService.GetAllZones();
+            return Ok(zones);
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, $"Error retrieving zones: {ex.Message}");
+        }
+    }
+
     [HttpPost("AddZone")]
     public IActionResult AddZone([FromBody] ZoneRequest request)
     {

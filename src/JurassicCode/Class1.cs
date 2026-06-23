@@ -13,6 +13,7 @@ public interface IParkService
     void ToggleZone(string zoneName);
     bool CanSpeciesCoexist(string species1, string species2);
     IEnumerable<Dinosaur> GetDinosaursInZone(string zoneName);
+    IEnumerable<Zone> GetAllZones();
 }
 
 public partial class ParkService : IParkService
@@ -159,5 +160,35 @@ public partial class ParkService : IParkService
             }
         }
         throw new Exception("Zone does not exist.");
+    }
+    
+    public IEnumerable<Zone> GetAllZones()
+    {
+        foreach (var zoneEntry in DataAccessLayer._db.Zones)
+        {
+            var zone = new Zone 
+            { 
+                Name = zoneEntry.Value.ZoneCode, 
+                IsOpen = zoneEntry.Value.AccessStatus 
+            };
+            
+            var dinosaurs = new List<Dinosaur>();
+            
+            foreach (var dinoCode in zoneEntry.Value.DinosaurCodes)
+            {
+                var dinoEntity = DataAccessLayer.GetDinosaurByName(dinoCode);
+                dinosaurs.Add(new Dinosaur
+                {
+                    Name = dinoEntity.CodeName,
+                    Species = dinoEntity.Species,
+                    IsCarnivorous = !dinoEntity.IsVegan,
+                    IsSick = dinoEntity.HealthStatus != null,
+                    LastFed = dinoEntity.FeedingTime
+                });
+            }
+            
+            zone.Dinosaurs = dinosaurs;
+            yield return zone;
+        }
     }
 }
