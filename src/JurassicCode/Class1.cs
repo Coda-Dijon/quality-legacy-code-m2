@@ -177,14 +177,17 @@ public partial class ParkService : IParkService
             foreach (var dinoCode in zoneEntry.Value.DinosaurCodes)
             {
                 var dinoEntity = DataAccessLayer.GetDinosaurByName(dinoCode);
-                dinosaurs.Add(new Dinosaur
+                if (dinoEntity != null)
                 {
-                    Name = dinoEntity.CodeName,
-                    Species = dinoEntity.Species,
-                    IsCarnivorous = !dinoEntity.IsVegan,
-                    IsSick = dinoEntity.HealthStatus != null,
-                    LastFed = dinoEntity.FeedingTime
-                });
+                    dinosaurs.Add(new Dinosaur
+                    {
+                        Name = dinoEntity.CodeName,
+                        Species = dinoEntity.Species,
+                        IsCarnivorous = !dinoEntity.IsVegan,
+                        IsSick = dinoEntity.HealthStatus != null,
+                        LastFed = dinoEntity.FeedingTime
+                    });
+                }
             }
             
             zone.Dinosaurs = dinosaurs;
