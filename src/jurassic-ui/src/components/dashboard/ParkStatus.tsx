@@ -27,7 +27,7 @@ const ParkStatus: React.FC<ParkStatusProps> = ({ zones }) => {
   const securityStatus = calculateSecurityStatus(zones);
 
   // Generate random visitor count
-  const visitorCount = 0;
+  const visitorCount = Math.floor(Math.random() * 5000) + 1000;
   
   return (
     <div>
