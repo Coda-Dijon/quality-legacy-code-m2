@@ -440,8 +440,8 @@ export const Scanner = styled.div`
 `;
 
 export const Terminal = styled.div`
-  background-color: #111;
-  color: #33ff33;
+  background-color: #000;
+  color: #00ff00;
   font-family: monospace;
   padding: ${theme.spacing.md};
   border-radius: ${theme.borderRadius.small};
