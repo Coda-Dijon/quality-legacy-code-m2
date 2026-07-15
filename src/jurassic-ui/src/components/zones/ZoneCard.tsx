@@ -70,7 +70,7 @@ const ZoneCard: React.FC<ZoneCardProps> = ({
           marginBottom: '16px'
         }}>
           <p style={{ color: '#f44336', margin: 0 }}>
-            <strong>Note:</strong> Mixed diets
+            <strong>WARNING:</strong> Mixed carnivores and herbivores
           </p>
         </div>
       )}
