@@ -102,8 +102,8 @@ public partial class ParkService
             Name = "Charlie",
             Species = "Velociraptor",
             IsCarnivorous = true,
-            IsSick = false,
-            LastFed = DateTime.Now
+            IsSick = true,
+            LastFed = DateTime.Now.AddDays(-1)
         });
         AddDinosaurToZone("Western Ridge", new Dinosaur
         {
