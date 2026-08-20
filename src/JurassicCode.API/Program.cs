@@ -66,9 +66,9 @@ namespace JurassicCode.API
                 parkService.AddDinosaurToZone("Eastern Ridge", new Dinosaur { Name = "Megalo", Species = "Megalosaurus", IsCarnivorous = true, IsSick = false, LastFed = DateTime.Now });
                 parkService.AddDinosaurToZone("Eastern Ridge", new Dinosaur { Name = "Ornitho", Species = "Ornithomimus", IsCarnivorous = false, IsSick = false, LastFed = DateTime.Now });
             }
-            finally
+            catch (Exception ex) 
             {
-                Console.WriteLine("Park initialized");
+                Console.WriteLine($"Error initializing park: {ex.Message}");
             }
         }
     }
