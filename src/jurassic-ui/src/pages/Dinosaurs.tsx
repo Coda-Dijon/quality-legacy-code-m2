@@ -220,7 +220,7 @@ const Dinosaurs: React.FC = () => {
               {filteredDinosaurs.length === 0 ? (
                 <Card>
                   <p style={{ textAlign: 'center', padding: '30px' }}>
-                    Nothing found.
+                    No dinosaurs match your current filters.
                   </p>
                 </Card>
               ) : (
