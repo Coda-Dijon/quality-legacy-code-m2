@@ -75,5 +75,36 @@ namespace JurassicCode.Tests
             var zone2Dinosaurs = _parkService.GetDinosaursInZone("Test Zone 2");
             zone2Dinosaurs.Should().HaveCount(1); 
         }
+
+        [Fact]
+        public void TestComplexDinosaurMovements()
+        {
+            DataAccessLayer.Init(new Database());
+            _parkService.AddZone("Test Zone 1", true);
+            _parkService.AddZone("Test Zone 2", false);
+
+            // Add more zones for complex movements
+            _parkService.AddZone("Test Zone 3", true);
+            _parkService.AddZone("Test Zone 4", false);
+
+            // Add dinosaurs to the new zones
+            _parkService.AddDinosaurToZone("Test Zone 3", new Dinosaur { Name = "DinoC", Species = "Pteranodon", IsCarnivorous = true });
+
+            // Move dinosaurs around and test the results
+            _parkService.MoveDinosaur("Test Zone 3", "Test Zone 1", "DinoC");
+            _parkService.ToggleZone("Test Zone 4");
+            _parkService.MoveDinosaur("Test Zone 1", "Test Zone 4", "DinoC");
+
+            // Verify the final positions of the dinosaurs
+            var zone4Dinosaurs = _parkService.GetDinosaursInZone("Test Zone 4");
+            zone4Dinosaurs.Should().Contain(d => d.Name == "DinoC");
+
+            var zone1Dinosaurs = _parkService.GetDinosaursInZone("Test Zone 1");
+            zone1Dinosaurs.Should().NotContain(d => d.Name == "DinoC");
+
+            // Test moving a dinosaur to a non-existent zone (should fail)
+            Action moveToNonExistentZone = () => _parkService.MoveDinosaur("Test Zone 4", "Non-Existent Zone", "DinoC");
+            moveToNonExistentZone.Should().Throw<Exception>().WithMessage("Zones are closed or do not exist.");
+        }
     }
 }
