@@ -155,6 +155,14 @@ public partial class ParkService
         });
         AddDinosaurToZone("Western Ridge", new Dinosaur
         {
+            Name = "Mosa",
+            Species = "Mosasaurus",
+            IsCarnivorous = true,
+            IsSick = false,
+            LastFed = DateTime.Now
+        });
+        AddDinosaurToZone("Western Ridge", new Dinosaur
+        {
             Name = "Edmonto",
             Species = "Edmontosaurus",
             IsCarnivorous = false,
