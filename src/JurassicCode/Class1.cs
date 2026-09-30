@@ -54,7 +54,7 @@ public partial class ParkService : IParkService
                     FeedingTime = dinosaur.LastFed
                 };
                 DataAccessLayer.SaveDinosaur(zoneName, dinosaurEntity);
-                Console.WriteLine("DEBUG add " + dinosaur.Name);
+                
                 
                 zoneFound = true;
                 break;
