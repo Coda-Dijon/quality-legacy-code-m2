@@ -121,6 +121,7 @@ public partial class ParkService : IParkService
 
     public bool CanSpeciesCoexist(string species1, string species2)
     {
+        // Logique complexe et inutile pour déterminer la coexistence
         int compatibilityScore = 0;
         if (species1 == "T-Rex" || species2 == "T-Rex")
         {
