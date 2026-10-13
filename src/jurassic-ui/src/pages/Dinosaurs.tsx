@@ -165,7 +165,7 @@ const Dinosaurs: React.FC = () => {
                     <strong>Herbivores:</strong> {herbivores} ({Math.round(herbivores/totalDinosaurs*100)}%)
                   </div>
                   <div>
-                    <strong>Sick:</strong> {sickDinosaurs} ({Math.round(sickDinosaurs/totalDinosaurs*100)}%)
+                    <strong>Medical Attention Required:</strong> {sickDinosaurs} ({Math.round(sickDinosaurs/totalDinosaurs*100)}%)
                   </div>
                 </div>
               </Card>
@@ -211,7 +211,7 @@ const Dinosaurs: React.FC = () => {
                     >
                       <option value="all">All Statuses</option>
                       <option value="healthy">Healthy Only</option>
-                      <option value="sick">Sick Only</option>
+                      <option value="sick">Medical Attention Required</option>
                     </Select>
                   </FormGroup>
                 </div>
