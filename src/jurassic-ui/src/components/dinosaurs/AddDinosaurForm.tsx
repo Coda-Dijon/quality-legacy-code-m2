@@ -112,7 +112,7 @@ const AddDinosaurForm: React.FC<AddDinosaurFormProps> = ({ zones, onDinosaurAdde
           id="species"
           value={species}
           onChange={(e) => setSpecies(e.target.value)}
-          placeholder="e.g. T-Rex"
+          placeholder="e.g. Tyrannosaurus Rex"
           required
         />
       </FormGroup>
