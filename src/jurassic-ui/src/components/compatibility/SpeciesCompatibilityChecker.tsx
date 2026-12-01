@@ -55,7 +55,7 @@ const SpeciesCompatibilityChecker: React.FC = () => {
               id="species1"
               value={species1}
               onChange={(e) => setSpecies1(e.target.value)}
-              placeholder="e.g. T-Rex"
+              placeholder="e.g. Tyrannosaurus Rex"
               required
             />
           </FormGroup>
