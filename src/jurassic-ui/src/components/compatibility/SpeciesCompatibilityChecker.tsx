@@ -106,7 +106,7 @@ ${!result
           
           {!result && (
             <AlertBox type="error" style={{ marginTop: '16px' }}>
-              <strong>Warning:</strong> Housing these species together would violate InGen safety protocols.
+              <strong>Safety Alert:</strong> Housing these species together would violate InGen safety protocols.
             </AlertBox>
           )}
           
