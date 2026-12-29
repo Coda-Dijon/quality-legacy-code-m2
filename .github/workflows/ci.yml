@@ -12,14 +12,46 @@ jobs:
   back:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # SonarCloud distingue le nouveau code grâce à l'historique
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      # Sans jeton (un fork, par exemple), l'analyse est sautée et les tests tournent quand même
+      - name: Préparer SonarCloud
+        if: env.SONAR_TOKEN != ''
+        run: |
+          dotnet tool install --global dotnet-sonarscanner
+          dotnet sonarscanner begin /k:"${{ vars.SONAR_PROJECT }}" /o:"${{ vars.SONAR_ORGANIZATION }}" \
+            /d:sonar.token="$SONAR_TOKEN" \
+            /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml" \
+            /d:sonar.qualitygate.wait=true
+      # La solution entière : la console en VB.NET dépend elle aussi du parc
+      - run: dotnet build src/JurassicCode.sln
+      - run: >
+          dotnet test src/JurassicCode.Tests --collect:"XPlat Code Coverage" --
+          DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
+      - name: Quality gate, sur le nouveau code
+        if: env.SONAR_TOKEN != ''
+        run: dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"
+
+  dependances:
+    # Informatif au départ : un seuil se décide en équipe
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
-      # La solution entière : la console en VB.NET dépend elle aussi du parc
-      - run: dotnet build src/JurassicCode.sln
-      - run: dotnet test src/JurassicCode.Tests
+      - run: dotnet restore src/JurassicCode.sln
+      - run: dotnet list src/JurassicCode.sln package --vulnerable --include-transitive
+      - run: npm audit --prefix src/jurassic-ui
 
   front:
     runs-on: ubuntu-latest
