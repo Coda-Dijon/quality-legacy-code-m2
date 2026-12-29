@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Quicksand:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+/* La police du parc n'a pas d'accents : seulement pour des mots qui n'en ont pas */
+@font-face {
+  font-family: 'Jurassic Park';
+  src: url('/jurassic-park.ttf');
+}
+
+:root {
+  --nuit: #15110d;
+  --ambre: #fdb802;
+  --rouge: #fb231b;
+  --brique: #c4160f;
+  --sable: #fffaf0;
+
+  --slidev-theme-primary: var(--brique);
+  --slidev-code-font-size: 14.5px;
+  --slidev-code-line-height: 20px;
+}
+
+.slidev-page {
+  background: var(--sable);
+}
+
+.slidev-layout {
+  font-family: 'Quicksand', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+  background: var(--sable);
+  color: var(--nuit);
+}
+
+.slidev-layout h1,
+.slidev-layout h2 {
+  font-family: 'Josefin Sans', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: inherit;
+}
+
+.slidev-layout h1 {
+  font-size: 2.3rem;
+  line-height: 1.15 !important;
+  margin-bottom: 1.4rem;
+}
+
+.slidev-layout h3 {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.slidev-layout strong,
+.slidev-layout a {
+  color: var(--brique);
+}
+
+.slidev-layout p,
+.slidev-layout li {
+  font-size: 1.2rem;
+  line-height: 1.65;
+}
+
+.slidev-layout .bloc p,
+.slidev-layout .bloc li {
+  font-size: 1.1rem;
+}
+
+/* Le mot important d'un titre */
+.slidev-layout h1 strong {
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 5px;
+  text-underline-offset: 0.15em;
+}
+
+/* Le thème par défaut grise le paragraphe qui suit un titre */
+.slidev-layout h1 + p {
+  opacity: 1;
+}
+
+.slidev-layout blockquote {
+  background: #fff;
+  border-left: 5px solid var(--ambre);
+  color: inherit;
+  padding: 0.8rem 1.2rem;
+  font-size: 1.15rem;
+}
+
+.slidev-layout table {
+  font-size: 1.08rem;
+}
+
+.slidev-layout th {
+  font-weight: 700;
+  border-bottom: 3px solid var(--ambre);
+}
+
+.slidev-layout pre,
+.slidev-layout code {
+  font-family: 'Fira Code', ui-monospace, monospace;
+  font-variant-ligatures: none;
+}
+
+/* Un titre de diapo courante, souligné d'ambre */
+.slidev-layout.default h1::after {
+  content: '';
+  display: block;
+  width: 4.5rem;
+  height: 6px;
+  margin-top: 0.5rem;
+  background: var(--ambre);
+}
+
+.pancarte {
+  display: inline-block;
+  font-size: 1.1rem;
+  background: var(--ambre);
+  color: var(--nuit);
+  border: 3px solid var(--nuit);
+  border-radius: 0.5rem;
+  font-weight: 700;
+  padding: 0.45em 1em;
+}
+
+.pancarte strong {
+  color: inherit;
+}
+
+.bloc {
+  background: #fff;
+  border-top: 5px solid var(--ambre);
+  padding: 0.9rem 1.1rem;
+}
+
+.bloc.rouge {
+  border-color: var(--rouge);
+}
+
+.bloc.nuit {
+  border-color: var(--nuit);
+}
+
+.bloc h3 {
+  margin-top: 0;
+}
+
+/* Pour les diapos dont le code est long : `class: code-long` */
+.slidev-layout.code-long {
+  --slidev-code-font-size: 13px;
+  --slidev-code-line-height: 18px;
+}
