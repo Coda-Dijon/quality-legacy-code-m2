@@ -1,0 +1,22 @@
+:root{--nuit:#15110d;--ambre:#fdb802;--brique:#c4160f;--vert:#2f7d3b;--sable:#fffaf0;--gris:#6b6257}
+*{box-sizing:border-box}body{margin:0;font:500 16px/1.55 Quicksand,system-ui,sans-serif;background:var(--sable);color:var(--nuit)}
+header{background:var(--nuit);color:#fff;padding:1.6rem 2rem;border-bottom:8px solid var(--ambre)}
+header p{margin:.3rem 0 0;max-width:70rem}header .fil{color:var(--ambre);font-weight:700;margin:0}header a{color:var(--ambre)}
+h1,h2{font-family:'Josefin Sans',system-ui,sans-serif;line-height:1.2}h1{margin:.2rem 0;font-size:2rem}h2{margin:2rem 0 .8rem;font-size:1.4rem}
+h3{margin:0 0 .4rem;font-size:1.05rem}main{max-width:78rem;margin:0 auto;padding:1rem 2rem 3rem}
+a{color:var(--brique)}code{font:500 .86em 'Fira Code',ui-monospace,monospace;background:#f1e8d6;padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--nuit);color:#fff;padding:1rem;border-radius:8px;overflow:auto;font:500 .86rem/1.5 'Fira Code',ui-monospace,monospace}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;background:#fff}th,td{text-align:left;vertical-align:top;padding:.55rem .7rem;border-bottom:1px solid #e8dfcd}th{border-bottom:3px solid var(--ambre)}
+.tab{overflow-x:auto}.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.bloc{background:#fff;border-top:5px solid var(--ambre);padding:.9rem 1.1rem}.bloc.rouge{border-color:var(--brique)}.bloc.vert{border-color:var(--vert)}.bloc.nuit{border-color:var(--nuit)}
+.bloc p,.bloc ul,.bloc ol{margin:.3rem 0}.bloc ul,.bloc ol{padding-left:1.2rem}
+.e{display:inline-block;font-size:.8rem;font-weight:700;padding:.05rem .5rem;border-radius:99px;border:2px solid;white-space:nowrap}.prouve{color:var(--vert)}.suppose{color:#8a5a00}.demander{color:var(--brique)}
+.note{border-left:6px solid var(--ambre);background:#fff;padding:.7rem 1rem;margin:1rem 0}svg{max-width:100%;height:auto;display:block}
+.legende{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}.legende .st{padding:.3rem .7rem;width:auto}
+.st{padding:.5rem .6rem;font-weight:700;font-size:.88rem;line-height:1.3;color:#15110d;box-shadow:2px 2px 0 #0002}.st small{display:block;margin-top:.25rem;font:500 .7rem 'Fira Code',monospace}
+.acteur{background:#ffe873}.commande{background:#9cc9f0}.regle{background:#d3b3ea}.evt{background:#ffa94d}.question{background:#ff9db0}.manque{background:#fff;outline:3px dashed #e07b00;outline-offset:-3px}
+.ctx{display:grid;grid-template-columns:11rem 1fr;gap:1rem;border:4px solid var(--c);border-radius:14px;padding:.8rem;margin:.9rem 0;background:#fff}
+.zones{--c:#2b7a9b}.population{--c:#2f7d3b}.cohabitation{--c:#c4160f}.soins{--c:#8a8073;border-style:dashed}.titre h3{color:var(--c);font-size:1.25rem}.titre p{margin:0;font-size:.92rem}
+.flux{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}.col{display:flex;flex-direction:column;gap:.45rem}
+@media(max-width:760px){.ctx,.flux{grid-template-columns:1fr}}
+.suite{display:flex;justify-content:space-between;gap:1rem;margin-top:2.5rem;font-weight:700}

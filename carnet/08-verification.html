@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérification · Jurassic Code</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Josefin+Sans:wght@700&family=Quicksand:wght@500;700&display=swap">
+<link rel="stylesheet" href="carnet.css">
+<style>.gros{font-size:1.2rem}.gros strong{display:block;font:700 3rem/1 "Josefin Sans",sans-serif}.b{display:grid;grid-template-columns:19rem 1fr;align-items:center;gap:.8rem;margin:.5rem 0;position:relative}.b i{height:1.7rem;border-radius:0 4px 4px 0;grid-column:2;grid-row:1}.b strong{grid-column:2;grid-row:1;justify-self:end}@media(max-width:700px){.b{grid-template-columns:1fr}.b i,.b strong{grid-column:1;grid-row:2}}</style>
+</head>
+<body>
+<header><p class="fil">Étape 8 sur 9 · <a href="index.html">Carnet de reprise</a></p><h1>Le nouveau répond-il comme l'ancien ?</h1><p>1 000 déplacements, joués sur deux parcs séparés. Un outil compare, pas un modèle.</p></header>
+<main>
+<div class="grille" style="margin-top:1.5rem"><div class="bloc vert gros"><strong>0</strong> écart</div><div class="bloc gros"><strong>1 000</strong> essais</div><div class="bloc vert gros"><strong>226</strong> déplacements réels</div></div>
+<h2>Ce que les 1 000 essais ont vraiment testé</h2>
+<div class="b"><span>Refusés : zone ou cohabitation</span><i style="width:36.9%;background:#15110d"></i><strong>595</strong></div><div class="b"><span>Acceptés, mais sans effet</span><i style="width:11.1%;background:#b06f00"></i><strong>179</strong></div><div class="b"><span>Dinosaure réellement déplacé</span><i style="width:14.0%;background:#2f7d3b"></i><strong>226</strong></div>
+<p class="note"><strong>Le premier tirage ne prouvait presque rien</strong> : 35 déplacements réels sur 500. Celui-ci part quatre fois sur cinq de la zone où vit le dinosaure, dans un parc remis à neuf tous les 20 essais. Le test échoue s'il y a moins de 200 déplacements réels. <a href="historique/08-verification-v1.html">Voir la version 1</a></p>
+<h2>Ce qui est comparé</h2>
+<ul><li>La réponse : succès, ou message d'erreur</li><li>L'état complet des zones après <strong>chaque</strong> essai</li></ul>
+<h2>Et si le nouveau code se trompait ?</h2>
+<p>On l'a cassé exprès, trois fois : ordre des occupants, zone fermée, règle de cohabitation oubliée. Le double run a vu <strong>les trois</strong>.</p>
+<h2>Décision</h2>
+<div class="bloc vert"><p><strong>On bascule.</strong> La façade <code>MoveDinosaur</code> appelle <code>Relocation</code>. L'ancien code et le double run sont supprimés.</p><p>Ensuite, dans un commit à part : un dinosaure inconnu est refusé, au lieu d'être « moved successfully ».</p></div>
+<nav class="suite"><a href="07-plan.html">← Plan</a><a href="09-kaizen.html">Kaizen →</a></nav>
+</main>
+</body>
+</html>
