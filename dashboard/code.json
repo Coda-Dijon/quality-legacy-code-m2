@@ -1,0 +1,27 @@
+[
+ {
+  "nom": "Lignes couvertes",
+  "depart": "89 %",
+  "actuel": "95 %"
+ },
+ {
+  "nom": "Branches couvertes",
+  "depart": "78 %",
+  "actuel": "91 %"
+ },
+ {
+  "nom": "Mutants tués",
+  "depart": "43 %",
+  "actuel": "56 %"
+ },
+ {
+  "nom": "Tests du parc",
+  "depart": "3",
+  "actuel": "47"
+ },
+ {
+  "nom": "Avertissements ESLint",
+  "depart": "6",
+  "actuel": "6"
+ }
+]
