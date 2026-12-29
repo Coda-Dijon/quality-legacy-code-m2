@@ -18,13 +18,16 @@ public interface IParkService
 
 public partial class ParkService : IParkService
 {
-    private Database Db => DataAccessLayer._db;
+    private readonly Database? _own;
+    private Database Db => _own ?? DataAccessLayer._db;
 
     public ParkService()
     {
         DataAccessLayer.Init();
         Init();
     }
+
+    public ParkService(Database database) => _own = database;
 
     public void AddZone(string name, bool isOpen)
     {
