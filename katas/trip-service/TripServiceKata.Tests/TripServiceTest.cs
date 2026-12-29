@@ -14,20 +14,18 @@ namespace TripServiceKata.Tests
         private static readonly Trip.Trip ToPortugal = new Trip.Trip();
         private static readonly Trip.Trip ToSpringfield = new Trip.Trip();
 
-        [Fact]
-        public void Fails_when_nobody_is_logged_in()
-        {
-            var tripService = new TestableTripService(NotLoggedIn);
+        private readonly TripService tripService = new TripService(new InMemoryTripDAO());
 
-            Assert.Throws<UserNotLoggedInException>(() => tripService.GetTripsByUser(AUser().Build()));
-        }
+        [Fact]
+        public void Fails_when_nobody_is_logged_in() =>
+            Assert.Throws<UserNotLoggedInException>(() => tripService.GetTripsByUser(AUser().Build(), NotLoggedIn));
 
         [Fact]
         public void Returns_no_trip_when_users_are_not_friends()
         {
             var user = AUser().FriendsWith(AStranger).WithTrips(ToPortugal).Build();
 
-            Assert.Empty(new TestableTripService(LoggedUser).GetTripsByUser(user));
+            Assert.Empty(tripService.GetTripsByUser(user, LoggedUser));
         }
 
         [Fact]
@@ -35,18 +33,12 @@ namespace TripServiceKata.Tests
         {
             var user = AUser().FriendsWith(AStranger, LoggedUser).WithTrips(ToPortugal, ToSpringfield).Build();
 
-            Assert.Equal(new[] { ToPortugal, ToSpringfield }, new TestableTripService(LoggedUser).GetTripsByUser(user));
+            Assert.Equal(new[] { ToPortugal, ToSpringfield }, tripService.GetTripsByUser(user, LoggedUser));
         }
 
-        private class TestableTripService : TripService
+        private class InMemoryTripDAO : TripDAO
         {
-            private readonly User.User loggedUser;
-
-            public TestableTripService(User.User loggedUser) => this.loggedUser = loggedUser;
-
-            protected override User.User GetLoggedUser() => loggedUser;
-
-            protected override List<Trip.Trip> FindTripsByUser(User.User user) => user.Trips();
+            public override List<Trip.Trip> TripsBy(User.User user) => user.Trips();
         }
     }
 }

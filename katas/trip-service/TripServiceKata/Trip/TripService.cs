@@ -1,23 +1,21 @@
 using System.Collections.Generic;
 using TripServiceKata.Exception;
-using TripServiceKata.User;
 
 namespace TripServiceKata.Trip
 {
     public class TripService
     {
-        public List<Trip> GetTripsByUser(User.User user)
+        private readonly TripDAO tripDAO;
+
+        public TripService(TripDAO tripDAO) => this.tripDAO = tripDAO;
+
+        public List<Trip> GetTripsByUser(User.User user, User.User loggedUser)
         {
-            var loggedUser = GetLoggedUser();
             if (loggedUser == null) throw new UserNotLoggedInException();
 
             return user.IsFriendWith(loggedUser)
-                ? FindTripsByUser(user)
+                ? tripDAO.TripsBy(user)
                 : new List<Trip>();
         }
-
-        protected virtual User.User GetLoggedUser() => UserSession.GetInstance().GetLoggedUser();
-
-        protected virtual List<Trip> FindTripsByUser(User.User user) => TripDAO.FindTripsByUser(user);
     }
 }
