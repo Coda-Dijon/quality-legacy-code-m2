@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # les notes ont besoin de tout l'historique
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      # Un tag se pose à la main : on ne suppose pas que la CI était verte
+      - run: dotnet test src/JurassicCode.Tests
+
+      - name: API
+        run: |
+          dotnet publish src/JurassicCode.API -c Release -o out/api
+          (cd out/api && zip -qr "../jurassic-api-$GITHUB_REF_NAME.zip" .)
+      - name: Front
+        working-directory: src/jurassic-ui
+        run: |
+          npm ci
+          npm run build
+          (cd dist && zip -qr "../../../out/jurassic-ui-$GITHUB_REF_NAME.zip" .)
+
+      - uses: orhun/git-cliff-action@v4
+        with:
+          config: cliff.toml
+          args: --latest --strip header
+        env:
+          OUTPUT: out/NOTES.md
+      - name: Publier
+        run: gh release create "$GITHUB_REF_NAME" out/*.zip --title "$GITHUB_REF_NAME" --notes-file out/NOTES.md
+        env:
+          GH_TOKEN: ${{ github.token }}

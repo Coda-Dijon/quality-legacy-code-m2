@@ -1,0 +1,22 @@
+# Notes de version, à partir des commits conventionnels
+[changelog]
+body = """
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group }}
+{% for commit in commits %}
+- {{ commit.message | split(pat="\n") | first | trim | upper_first }}\
+{% endfor %}
+{% endfor %}
+"""
+trim = true
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+commit_parsers = [
+  { message = "^feat", group = "Nouveautés" },
+  { message = "^fix", group = "Corrections" },
+  { message = "^(refactor|perf)", group = "Sous le capot" },
+  { message = "^test", group = "Tests" },
+  { message = ".*", skip = true },
+]
