@@ -1,0 +1,58 @@
+# Qualité logicielle et refactoring de code legacy
+
+Module de M2 Architecture et Développement Logiciel Durable, Coda Dijon.
+
+> Le parc tourne, personne n'ose toucher au code, et la direction demande une nouvelle fonctionnalité :
+> *"Plus aucun dinosaure ne doit être ajouté ou déplacé dans une zone où il ne peut pas cohabiter avec les occupants."*
+
+## Pré-requis
+- [.NET 10](https://dotnet.microsoft.com/download)
+- [Node.js 24](https://nodejs.org/)
+- Un IDE avec des refactorings automatisés (Rider, Visual Studio ou VS Code avec C# Dev Kit)
+
+## Lancer le parc
+```bash
+./src/run.sh
+```
+
+Sans `bash`, dans deux terminaux ouverts dans `src` :
+
+```bash
+dotnet run --project JurassicCode.API
+```
+
+```bash
+cd jurassic-ui
+npm ci
+npm run dev
+```
+
+| Quoi | Où |
+|---|---|
+| Application | http://localhost:3000 |
+| API et sa documentation | http://localhost:5080 |
+
+## Lancer les tests
+```bash
+cd src
+dotnet test JurassicCode.Tests
+```
+
+## Le contenu
+| Dossier | Rôle |
+|---|---|
+| `src/JurassicCode` | le métier et l'accès aux données |
+| `src/JurassicCode.API` | l'API |
+| `src/JurassicCode.Tests` | les tests existants |
+| `src/JurrassicCode.Console` | une console en VB.NET |
+| `src/jurassic-ui` | le front en React |
+| [`katas/trip-service`](katas/trip-service/README.md) | K1 : apprivoiser des dépendances globales |
+| [`katas/nedry-fence`](katas/nedry-fence/README.md) | K2 : ajouter du code testé dans du code qui ne l'est pas |
+
+## L'historique Git est fictif
+Les commits du parc, de janvier à décembre 2026, ont été **fabriqués pour le cours**. Leurs auteurs sont des personnages de *Jurassic Park* et *Jurassic World*, avec des adresses en `@ingen.example`. Les dates, les messages et les intentions sont inventés, mais le code évolue réellement d'un commit à l'autre.
+
+Il s'explore comme celui d'un vrai projet : `git log`, `git blame`, `git bisect`, CodeScene.
+
+## Origine
+Le parc vient de l'atelier [Jurassic Code](https://github.com/ythirion/jurassic-code).

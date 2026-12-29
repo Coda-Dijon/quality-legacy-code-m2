@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="NedryFence.Tests/NedryFence.Tests.csproj" />
+  <Project Path="NedryFence/NedryFence.csproj" />
+</Solution>
