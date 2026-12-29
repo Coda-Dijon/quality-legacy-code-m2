@@ -48,6 +48,7 @@ dotnet test JurassicCode.Tests
 | `src/jurassic-ui` | le front en React |
 | [`katas/trip-service`](katas/trip-service/README.md) | K1 : apprivoiser des dépendances globales |
 | [`katas/nedry-fence`](katas/nedry-fence/README.md) | K2 : ajouter du code testé dans du code qui ne l'est pas |
+| [`katas/ticket-office`](katas/ticket-office/README.md) | K3 : remplacer du code sans interruption |
 
 ## L'historique Git est fictif
 Les commits du parc, de janvier à décembre 2026, ont été **fabriqués pour le cours**. Leurs auteurs sont des personnages de *Jurassic Park* et *Jurassic World*, avec des adresses en `@ingen.example`. Les dates, les messages et les intentions sont inventés, mais le code évolue réellement d'un commit à l'autre.
