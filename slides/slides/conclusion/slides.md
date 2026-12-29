@@ -18,7 +18,7 @@ routeAlias: restitution
 
 Chaque équipe présente :
 
-1. La zone, **avant et après**
+1. La zone, **avant et après**, avec ses deux pyramides de tests
 2. Une décision **assumée**, et ce qu'elle a coûté
 3. Une **erreur de l'IA**, et comment tu l'as détectée
 4. Ton **dashboard**, et ce qu'il t'a fait décider
@@ -133,6 +133,7 @@ class: ressources
 ### S'outiller
 
 - [Verify](https://github.com/VerifyTests/Verify) et [ApprovalTests](https://approvaltests.com/)
+- [La pyramide de tests](https://ythirion.github.io/outils-du-bouchonnois/pyramide/), pour dessiner la tienne
 - [CodeScene](https://codescene.io/projects/89864), le projet du parc
 - [C4 model](https://c4model.com), Simon Brown
 - [EventStorming](https://www.eventstorming.com/), Alberto Brandolini

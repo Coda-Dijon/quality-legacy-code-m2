@@ -162,6 +162,87 @@ Exemple écrit pour le cours : le premier test ne vient pas du parc.
 -->
 
 ---
+layout: atelier
+mode: En binôme
+lien: src/JurassicCode.Tests/Tests.cs
+enonce: Tests.cs
+routeAlias: pyramide
+---
+
+# Définis la pyramide de tests
+
+1. Ouvre [La pyramide de tests](https://ythirion.github.io/outils-du-bouchonnois/pyramide/), puis **Saisir mes chiffres**
+2. **Mon architecture** : dessine le front, l'API et la base
+3. Pour chaque test : par où **entre**-t-il ? Que **traverse**-t-il ?
+4. Remplis chaque étage : nombre de tests et temps
+
+```bash
+dotnet test JurassicCode.Tests --logger "console;verbosity=detailed"
+```
+
+<div class="pancarte mt-3">Un étage vide se garde aussi : c'est une information</div>
+
+<!--
+La commande se lance depuis src, et donne le temps de chaque test.
+Dans l'outil, le « ? » à côté de chaque type ouvre la définition de Martin Fowler. Les laisser se mettre d'accord avec elle, sans trancher à leur place.
+Faire garder le lien (bouton « Copier le lien ») : la pyramide ressert au module 6 et à la restitution.
+-->
+
+---
+layout: correction
+---
+
+# Une pyramide ? Un seul étage
+
+<a href="https://ythirion.github.io/outils-du-bouchonnois/pyramide/#p=WzIsIkp1cmFzc2ljIENvZGUiLFtbIkVuZC1Uby1FbmQgVGVzdHMiLDMsMCwwLCIiLCIxMTExMSJdLFsiQnJvYWQgSW50ZWdyYXRpb24gVGVzdHMiLDIsMCwwLCIiLCIwMTExMSJdLFsiTmFycm93IEludGVncmF0aW9uIFRlc3RzIiwxLDAsMCwiIiwiMTIyMjAiXSxbIlVuaXQgVGVzdHMiLDAsMywwLjAzNywibGVzIHRlc3RzIHNldWxzIiwiMDAxMTEiXV0sW1siRW5kLVRvLUVuZCBUZXN0cyIsMywwLDAsIiIsIjExMTExIl0sWyJCcm9hZCBJbnRlZ3JhdGlvbiBUZXN0cyIsMiwwLDAsIiIsIjAxMTExIl0sWyJOYXJyb3cgSW50ZWdyYXRpb24gVGVzdHMiLDEsMCwwLCIiLCIxMjIyMCJdLFsiVW5pdCBUZXN0cyIsMCwwLDAsIiIsIjAwMTAwIl1dLFswLFtbIkZyb250IFJlYWN0IiwwLFsxXSwtMV0sWyJBUEkiLDEsWzJdLDBdLFsiQmFzZSBlbiBtw6ltb2lyZSIsNCxbXSwtMV1dXV0" target="_blank" title="Ouvrir dans l'outil" class="block w-fit mx-auto !border-0"><img src="/pyramide-parc.svg" alt="Pyramide du parc : 3 Unit Tests, et aucun test aux trois étages au-dessus" class="h-[20.5rem]" /></a>
+
+<!--
+L'image est cliquable : elle ouvre la pyramide dans l'outil.
+Temps mesurés à la préparation du cours, 37 ms en tout. Ils changent d'une machine à l'autre.
+-->
+
+---
+layout: correction
+---
+
+# Unitaires, vraiment ?
+
+<div class="grid grid-cols-2 gap-6">
+
+<div v-click class="bloc">
+
+### Oui
+
+- Ni vraie base, ni réseau, ni fichier
+- Quelques **millisecondes**
+
+</div>
+
+<div v-click class="bloc rouge">
+
+### Mais...
+
+- Ils traversent le métier **et** l'accès aux données
+- Ils partagent une base **statique**
+
+</div>
+
+</div>
+
+<div v-click class="mt-6 text-lg">
+
+Et personne ne teste l'**API**, ni le **front**. Un choix, ou un oubli ?
+
+</div>
+
+<div v-click class="pancarte mt-5">89 % de couverture, avec un seul étage</div>
+
+<!--
+Le nom de l'étage compte moins que l'accord dans l'équipe. Un binôme qui a choisi Narrow Integration peut avoir raison, s'il sait dire pourquoi.
+La base statique revient au module 7 : c'est elle qui empêche les tests de tourner en parallèle.
+-->
+
+---
 
 # Quality gate : viser le nouveau code
 

@@ -76,6 +76,8 @@ Du legacy se tient souvent **par le haut** au début. On redescend la pyramide u
 
 </div>
 
+<div v-click class="pancarte mt-5">Reprends <Link to="pyramide">ta pyramide</Link>, côté « Cible » : à quel étage vas-tu écrire ?</div>
+
 ---
 layout: atelier
 ---
