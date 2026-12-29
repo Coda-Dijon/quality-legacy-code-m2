@@ -30,11 +30,11 @@ public class DayPricingTest
 public void Is_half_price_for_residents_on_wednesdays(bool resident, DayOfWeek day, int expected) =>
     Assert.Equal(expected, PriceOf(AnAdultOnMonday with { Resident = resident, Day = day }));
 
-[Theory]
-[InlineData(10, 10000)] // known bug, kept during the migration
-[InlineData(11, 8000)]
-public void Is_reduced_for_groups(int groupSize, int expected) =>
-    Assert.Equal(expected, PriceOf(AnAdultOnMonday with { GroupSize = groupSize }));
+    [Theory]
+    [InlineData(9, 10000)]
+    [InlineData(10, 8000)]
+    public void Is_reduced_for_groups(int groupSize, int expected) =>
+        Assert.Equal(expected, PriceOf(AnAdultOnMonday with { GroupSize = groupSize }));
 
     [Fact]
     public void Stays_free_for_toddlers_on_weekends() =>
