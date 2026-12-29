@@ -79,49 +79,8 @@ public partial class ParkService : IParkService
         }
     }
 
-    public void MoveDinosaur(string fromZoneName, string toZoneName, string dinosaurName)
-    {
-        if (fromZoneName != null && Db.Zones.TryGetValue(fromZoneName, out var origin) && origin.DinosaurCodes.Contains(dinosaurName))
-            Admission.Check(toZoneName, dinosaurName, Database.Dinosaurs(Db)[dinosaurName].Species);
-
-        Entities.ZoneEntity fromZone = null;
-        Entities.ZoneEntity toZone = null;
-
-        for (int i = 0; i < Db.Zones.Count; i++)
-        {
-            if (Db.Zones.ElementAt(i).Key == fromZoneName)
-            {
-                fromZone = Db.Zones.ElementAt(i).Value;
-            }
-            if (Db.Zones.ElementAt(i).Key == toZoneName && Db.Zones.ElementAt(i).Value.AccessStatus == true)
-            {
-                toZone = Db.Zones.ElementAt(i).Value;
-            }
-        }
-
-        if (fromZone != null && toZone != null)
-        {
-            string dinosaur = null;
-            for (int j = 0; j < fromZone.DinosaurCodes.Count; j++)
-            {
-                if (fromZone.DinosaurCodes[j] == dinosaurName)
-                {
-                    dinosaur = fromZone.DinosaurCodes[j];
-                    fromZone.DinosaurCodes.RemoveAt(j);
-                    break;
-                }
-            }
-            
-            if (dinosaur != null)
-            {
-                toZone.DinosaurCodes.Add(dinosaur);
-            }
-        }
-        else
-        {
-            throw new Exception("Zones are closed or do not exist.");
-        }
-    }
+    public void MoveDinosaur(string fromZoneName, string toZoneName, string dinosaurName) =>
+        new Relocation(Db, Admission).Move(dinosaurName, fromZoneName, toZoneName);
 
     public void ToggleZone(string zoneName)
     {
