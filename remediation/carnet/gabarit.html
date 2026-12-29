@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titre de l'étape · Jurassic Code</title>
+<link rel="stylesheet" href="carnet.css">
+</head>
+<body>
+<!--
+Règles pour l'agent :
+- Une page par étape, écrite pour un humain pressé : la réponse d'abord, le détail ensuite.
+- HTML et carnet.css seulement. Pas de JavaScript, pas de bibliothèque. Les schémas sont en SVG, dans la page.
+- Chaque affirmation porte un statut : prouvé, supposé ou à demander. « Prouvé » cite sa preuve.
+- N'invente ni chiffre, ni réponse du métier. Ce qui manque se dit.
+- Garde seulement les blocs utiles, et supprime ces commentaires.
+-->
+<header>
+<p class="fil">Étape N sur 9</p>
+<h1>La question de l'étape</h1>
+<p>La réponse, en une phrase.</p>
+</header>
+<main>
+
+<h2>Des blocs, pour comparer</h2>
+<div class="grille">
+<div class="bloc"><h3>Neutre</h3><p>Un fait.</p></div>
+<div class="bloc vert"><h3>Favorable</h3><p>Ce qui aide.</p></div>
+<div class="bloc rouge"><h3>Risque</h3><p>Ce qui inquiète.</p></div>
+</div>
+
+<h2>Un tableau, avec ses preuves</h2>
+<div class="tab"><table>
+<thead><tr><th>Affirmation</th><th>Statut</th><th>Preuve</th></tr></thead>
+<tbody>
+<tr><td>Ce que le code fait</td><td><span class="e prouve">prouvé</span></td><td><code>Fichier.cs:12</code></td></tr>
+<tr><td>Ce que l'on déduit</td><td><span class="e suppose">supposé</span></td><td>comment le confirmer</td></tr>
+<tr><td>Ce que seul le métier sait</td><td><span class="e demander">à demander</span></td><td>la question à poser</td></tr>
+</tbody>
+</table></div>
+
+<p class="note">Une surprise, ou un point à ne pas manquer.</p>
+
+<h2>Une frise, pour l'Event Storming</h2>
+<!--
+Le temps va de gauche à droite : --x est la position dans le temps, --n le nombre de colonnes.
+Lignes : qui (acteur), quoi (l'histoire), sinon (l'autre issue), doute (hotspot).
+Un contexte (ctx) encadre des colonnes qui se suivent, en pointillés, avec son nom. Il peut revenir plus loin.
+Un pivot reçoit la classe pivot, et un trait (ligne) dans la même colonne.
+-->
+<div class="mur" tabindex="0"><div class="frise" style="--n:5">
+<i class="titre-ctx" style="grid-column:1"></i>
+<div class="phase" style="grid-column:1/4">Une phase</div>
+<div class="phase" style="grid-column:4/6">La suivante</div>
+<div class="ctx zones" style="grid-column:1/4"><b>Contexte A</b></div>
+<div class="ctx population" style="grid-column:4/6"><b>Contexte B</b></div>
+<i class="ligne" style="--x:3"></i>
+<div class="st acteur qui" style="--x:1">Acteur</div>
+<div class="st evt quoi" style="--x:1">Événement, au passé</div>
+<div class="st evt quoi" style="--x:2">Événement suivant</div>
+<div class="st evt quoi pivot" style="--x:3">Tout change ici</div>
+<div class="st regle quoi" style="--x:4">Règle : dès que…<small>Fichier.cs:12</small></div>
+<div class="st evt quoi absent" style="--x:5">Absent du code</div>
+<div class="st hotspot doute" style="--x:2">Hotspot : une question</div>
+</div></div>
+<p>Aussi disponibles : <code>commande</code>, <code>vue</code> (read model), <code>externe</code> (système externe).</p>
+
+</main>
+</body>
+</html>

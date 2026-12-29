@@ -1,5 +1,9 @@
 # Qualité logicielle et refactoring de code legacy
 
+[![Santé des hotspots](https://codescene.io/projects/89864/status-badges/hotspot-code-health)](https://codescene.io/projects/89864)
+[![Santé moyenne du code](https://codescene.io/projects/89864/status-badges/average-code-health)](https://codescene.io/projects/89864)
+[![Connaissance du système](https://codescene.io/projects/89864/status-badges/system-mastery)](https://codescene.io/projects/89864)
+
 Module de M2 Architecture et Développement Logiciel Durable, Coda Dijon.
 
 > Le parc tourne, personne n'ose toucher au code, et la direction demande une nouvelle fonctionnalité :
@@ -49,6 +53,7 @@ dotnet test JurassicCode.Tests
 | [`katas/trip-service`](katas/trip-service/README.md) | K1 : apprivoiser des dépendances globales |
 | [`katas/nedry-fence`](katas/nedry-fence/README.md) | K2 : ajouter du code testé dans du code qui ne l'est pas |
 | [`katas/ticket-office`](katas/ticket-office/README.md) | K3 : remplacer du code sans interruption |
+| [`remediation`](remediation/README.md) | reprendre la main avec un agent : neuf étapes, un prompt et un rendu HTML par étape |
 | [`slides`](slides/README.md) | le support de cours |
 
 ## L'historique Git est fictif
@@ -58,3 +63,6 @@ Il s'explore comme celui d'un vrai projet : `git log`, `git blame`, `git bisect`
 
 ## Origine
 Le parc vient de l'atelier [Jurassic Code](https://github.com/ythirion/jurassic-code).
+
+## Licence
+Le contenu du cours est sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr), le code sous MIT. Les éléments de tiers sont exclus : voir [`LICENSE`](LICENSE).

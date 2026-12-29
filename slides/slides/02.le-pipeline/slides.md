@@ -26,6 +26,8 @@ Dans ton entreprise, dessine le trajet d'un changement :
 
 # Pourquoi commencer par là ?
 
+<Vignette image="tyrolienne.webp" />
+
 <v-clicks>
 
 - On connaît l'état de départ **avant** d'avoir touché au code
@@ -178,6 +180,8 @@ layout: correction
 ---
 
 # Qu'est-ce qui a changé ?
+
+<Vignette image="raptor.webp" />
 
 - Le code est **aussi mauvais** qu'avant
 - Mais que sais-tu faire **maintenant** que tu ne savais pas faire ?

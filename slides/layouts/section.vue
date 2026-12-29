@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // Ouvre un module (module: 3) ou un kata (kata: 1)
 defineProps<{ module?: number, kata?: number, image?: string }>()
+const jungle = import.meta.env.BASE_URL + 'illustrations/jungle.svg'
 </script>
 
 <template>
@@ -11,11 +12,13 @@ defineProps<{ module?: number, kata?: number, image?: string }>()
       <slot />
     </div>
     <Carte v-if="image" :image="image" />
+    <img class="jungle" :src="jungle" alt="" />
   </div>
 </template>
 
 <style scoped>
 .section {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 3.5rem;
@@ -29,12 +32,26 @@ defineProps<{ module?: number, kata?: number, image?: string }>()
   border: 14px solid var(--rouge);
 }
 
+.jungle {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 9rem;
+}
+
 .texte {
   flex: 1;
 }
 
+.texte,
 .section > .carte {
-  width: 21rem;
+  position: relative;
+  z-index: 1;
+}
+
+.section > .carte {
+  width: 24rem;
   flex-shrink: 0;
 }
 

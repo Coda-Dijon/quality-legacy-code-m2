@@ -2,12 +2,12 @@
 routeAlias: module-6
 layout: section
 module: 6
-image: parachute.webp
+image: illustrations/ambre.svg
 ---
 
 # Les tests de caractérisation
 
-Un parachute, avant de sauter.
+Conserver le comportement tel quel, comme un moustique dans l'ambre.
 
 ---
 layout: atelier
@@ -96,10 +96,40 @@ Test qui échoue au hasard dès qu'on ajoute une classe : ne pas expliquer, dire
 -->
 
 ---
+layout: avant-apres
+---
+
+# De l'idée fausse au test qui protège
+
+::avant::
+
+```csharp
+// ce qu'on croyait
+Assert.Equal("Triceratops", cera.Species);
+Assert.False(cera.IsCarnivorous);
+Assert.True(cera.IsSick);
+```
+
+::apres::
+
+```csharp
+// ce que le code fait
+Assert.Null(cera.Species);
+Assert.True(cera.IsCarnivorous);
+Assert.False(cera.IsSick);
+```
+
+::note::
+
+Ce test **décrit un bug**. Il reste vert jusqu'au jour où l'on décide de corriger.
+
+---
 layout: correction
 ---
 
 # Bug, règle, ou accident ?
+
+<Vignette image="calculs.webp" />
 
 <v-clicks>
 
@@ -151,6 +181,8 @@ layout: correction
 
 # Un vendredi, 21 h 47
 
+<Vignette image="illustrations/cloture.svg" />
+
 ```
 Dennis Nedry   12 juin 2026
 hotfix prod crash KeyNotFoundException, will clean later
@@ -169,4 +201,35 @@ hotfix prod crash KeyNotFoundException, will clean later
 
 <!--
 Chercher les causes dans le système, pas chez Nedry : pas de revue, pas de test, pas de suivi du « will clean later ».
+-->
+
+---
+layout: avant-apres
+colonnes: false
+---
+
+# La ligne de trop
+
+::avant::
+
+```csharp
+return zone.DinosaurCodes
+    .Select(code => Database.Dinosaurs(_db)[code])
+    .ToList();
+```
+
+::apres::
+
+```csharp
+return zone.DinosaurCodes
+    .Select(code => new Entities.DinosaurEntity { CodeName = code })
+    .ToList();
+```
+
+::note::
+
+Plus d'exception... et plus d'espèce, plus de régime, plus d'état de santé.
+
+<!--
+Ici, « après » est la version de Nedry : la panne disparaît, les données aussi.
 -->

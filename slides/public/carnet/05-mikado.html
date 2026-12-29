@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphe Mikado · Jurassic Code</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Josefin+Sans:wght@700&family=Quicksand:wght@500;700&display=swap">
+<link rel="stylesheet" href="carnet.css">
+
+</head>
+<body>
+<header><p class="fil">Étape 5 sur 9 · <a href="index.html">Carnet de reprise</a></p><h1>Qu'est-ce qui casse si on commence ?</h1><p>On essaie, on note ce qui bloque, on annule. Le graphe se lit de haut en bas, le travail se fait de bas en haut.</p></header>
+<main>
+<h2>Les essais, tous annulés</h2>
+<div class="grille"><div class="bloc rouge"><h3>Essai 1 : la base n'est plus statique</h3><pre>DataAccessLayer.cs:7  CS0708
+cannot declare instance members in a static class</pre><p>Le compilateur s'arrête là : il cache tout le reste. Trop gros.</p></div>
+<div class="bloc rouge"><h3>Essai 2 : ParkService exige une base</h3><pre>Program.cs:24   CS7036   (l'API)
+Program.vb:7    BC30455  (la console)
+Tests.cs:13     CS7036   (les tests)</pre><p>Trois appelants, dont un oublié de tous : la console.</p></div></div>
+<h2>Le graphe</h2><svg viewBox="0 0 960 470" role="img" aria-label="Graphe Mikado : le but en haut, quatre prérequis en dessous"><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker></defs><g font-family="Quicksand,sans-serif" font-size="16"><g stroke="#15110d" stroke-width="2.5" fill="none" marker-end="url(#m)"><path d="M480 88V124" marker-end="url(#m)"/><path d="M480 202V238" marker-end="url(#m)"/><path d="M400 316L250 366" marker-end="url(#m)"/><path d="M560 316L710 366" marker-end="url(#m)"/><path d="M590 409H384" marker-end="url(#m)"/></g><rect x="270" y="12" width="420" height="74" rx="10" fill="#fdb802" stroke="#15110d" stroke-width="3"/><text x="480.0" y="44" text-anchor="middle" font-weight="700" font-size="17">Deux classes de tests en parallèle</text><text x="480.0" y="67" text-anchor="middle" font-size="14">le but</text><rect x="270" y="126" width="420" height="74" rx="10" fill="#fff" stroke="#2f7d3b" stroke-width="3"/><text x="480.0" y="158" text-anchor="middle" font-weight="700" font-size="17">Chaque test crée sa propre base</text><text x="480.0" y="181" text-anchor="middle" font-size="14">Tests.cs</text><circle cx="690" cy="126" r="17" fill="#2f7d3b"/><text x="690" y="132" text-anchor="middle" fill="#fff" font-weight="700">4</text><rect x="270" y="240" width="420" height="74" rx="10" fill="#fff" stroke="#2f7d3b" stroke-width="3"/><text x="480.0" y="272" text-anchor="middle" font-weight="700" font-size="17">Un second constructeur reçoit la base</text><text x="480.0" y="295" text-anchor="middle" font-size="14">l'ancien reste, pour l'API et la console</text><circle cx="690" cy="240" r="17" fill="#2f7d3b"/><text x="690" y="246" text-anchor="middle" fill="#fff" font-weight="700">3</text><rect x="30" y="370" width="350" height="74" rx="10" fill="#fff" stroke="#2f7d3b" stroke-width="3"/><text x="205.0" y="402" text-anchor="middle" font-weight="700" font-size="17">Un seul accès à la base</text><text x="205.0" y="425" text-anchor="middle" font-size="14">une propriété Db dans ParkService</text><circle cx="380" cy="370" r="17" fill="#2f7d3b"/><text x="380" y="376" text-anchor="middle" fill="#fff" font-weight="700">1</text><rect x="590" y="370" width="350" height="74" rx="10" fill="#fff" stroke="#2f7d3b" stroke-width="3"/><text x="765.0" y="402" text-anchor="middle" font-weight="700" font-size="17">DataAccessLayer reçoit la base</text><text x="765.0" y="425" text-anchor="middle" font-size="14">en paramètre, sur ses méthodes</text><circle cx="940" cy="370" r="17" fill="#2f7d3b"/><text x="940" y="376" text-anchor="middle" fill="#fff" font-weight="700">2</text></g></svg>
+<h2>Le travail, des feuilles vers le but</h2>
+<div class="tab"><table><thead><tr><th>Pas</th><th>Taille</th><th>Build</th><th>Tests</th><th>Console</th></tr></thead><tbody><tr><td>1. Un seul accès à la base</td><td>1 fichier, +15 −13</td><td>vert</td><td>3 sur 3</td><td>fonctionne</td></tr><tr><td>2. <code>DataAccessLayer</code> reçoit la base</td><td>2 fichiers, +15 −15</td><td>vert</td><td>3 sur 3</td><td>fonctionne</td></tr><tr><td>3. Un second constructeur</td><td>1 fichier, +4 −1</td><td>vert</td><td>3 sur 3</td><td>fonctionne</td></tr><tr><td>4. Chaque test crée sa base</td><td>1 fichier, +1 −4</td><td>vert</td><td>6 sur 6, avec la classe dupliquée</td><td>fonctionne</td></tr></tbody></table></div>
+<p class="note">Après le pas 4, la suite passe 6 fois sur 6 en parallèle. Avant, elle échouait. Chaque pas est un commit, et on peut livrer après n'importe lequel.</p>
+<h2>Ce que le graphe nous a appris</h2>
+<ul><li>La console dépend du service : personne n'en avait parlé</li><li>L'ancien constructeur doit rester, le temps que les appelants changent</li><li>Quatre petits pas suffisent, là où l'on imaginait un grand chantier</li></ul>
+<nav class="suite"><a href="04-strategie.html">← Stratégie</a><a href="06-backlog.html">Backlog →</a></nav>
+</main>
+</body>
+</html>

@@ -2,7 +2,7 @@
 routeAlias: kata-2
 layout: section
 kata: 2
-image: logo-carre.webp
+image: illustrations/cloture.svg
 ---
 
 # La clôture de Nedry
@@ -42,6 +42,35 @@ Le code de Nedry ne s'exécute **que sur l'île**. Et on n'a pas le temps de le 
 </div>
 
 ---
+class: code-long
+---
+
+# Le code de Nedry
+
+```csharp
+// D. Nedry - do not touch, it works
+public void PowerUp(List<Fence> fences)
+{
+    for (int i = 0; i < fences.Count; i++)
+    {
+        int v = 0;
+        if (fences[i].Damaged == false)
+        {
+            if (fences[i].Species == "T-Rex") { v = 10000; }
+            else
+            {
+                if (fences[i].Species == "Velociraptor") { v = 7000; }
+                else { v = 3000; }
+            }
+            if (DateTime.Now.Hour >= 20 || DateTime.Now.Hour < 6) { v = v + 500; }
+        }
+        else { Siren.Ring(fences[i].Name); }
+        _grid.Apply(fences[i].Name, v);
+    }
+}
+```
+
+---
 
 # Sprout et Wrap
 
@@ -50,6 +79,8 @@ Le code de Nedry ne s'exécute **que sur l'île**. Et on n'a pas le temps de le 
 <div v-click class="bloc">
 
 ### Sprout
+
+<SproutWrap technique="sprout" class="h-24 my-2" />
 
 Le nouveau code **pousse à côté**, testé. L'ancien l'appelle, en une ligne.
 
@@ -60,6 +91,8 @@ Le nouveau code **pousse à côté**, testé. L'ancien l'appelle, en une ligne.
 <div v-click class="bloc rouge">
 
 ### Wrap
+
+<SproutWrap technique="wrap" class="h-24 my-2" />
 
 Le nouveau code **enveloppe** l'ancien, et agit avant ou après.
 
@@ -95,6 +128,8 @@ layout: correction
 
 # Pourquoi une classe ?
 
+<Vignette image="illustrations/cloture.svg" />
+
 ```csharp
 public class FenceController
 {
@@ -104,9 +139,37 @@ public class FenceController
 - Impossible d'**instancier** la classe : une méthode de plus n'y serait pas testable
 - Même une sous-classe de test exploserait
 
+---
+layout: avant-apres
+colonnes: false
+---
+
+# Le Sprout et sa ligne de branchement
+
+::avant::
+
+```csharp
+_grid.Apply(fences[i].Name, v);
+```
+
+::apres::
+
 ```csharp
 _grid.Apply(fences[i].Name, _storm.Adjust(v, WeatherStation.IsStormy()));
+
+// la classe neuve, entièrement testée
+public class StormProtection
+{
+    private const int BreakerLimit = 12_000;
+
+    public int Adjust(int volts, bool stormy) =>
+        stormy ? Math.Min(volts * 2, BreakerLimit) : volts;
+}
 ```
+
+::note::
+
+**Une ligne** touchée chez Nedry, et la règle se teste sans aucune clôture.
 
 ---
 layout: atelier
@@ -121,6 +184,41 @@ lien: katas/nedry-fence/README.md
 4. Avec un **Wrap Class** : et maintenant ?
 5. Relis `ShutDown`, **ligne à ligne**
 6. Complète le tableau des quatre techniques
+
+---
+layout: avant-apres
+colonnes: false
+---
+
+# Envelopper, sans toucher
+
+::avant::
+
+```csharp
+// dans ControlRoom
+private readonly FenceController _fences = new FenceController();
+```
+
+::apres::
+
+```csharp
+public class TracedShutdown : IShutDownFences
+{
+    public void ShutDown(string fenceName, string operatorName)
+    {
+        _log.Record(fenceName, operatorName, _now());
+        _fences.ShutDown(fenceName, operatorName);
+    }
+}
+
+// dans ControlRoom
+private readonly IShutDownFences _fences =
+    new TracedShutdown(new FenceController(), new ShutdownLog(), () => DateTime.Now);
+```
+
+::note::
+
+Un **décorateur** : dans un test, `_fences` devient un faux, et tout se prouve.
 
 ---
 layout: correction

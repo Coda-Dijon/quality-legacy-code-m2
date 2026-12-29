@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backlog · Jurassic Code</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Josefin+Sans:wght@700&family=Quicksand:wght@500;700&display=swap">
+<link rel="stylesheet" href="carnet.css">
+
+</head>
+<body>
+<header><p class="fil">Étape 6 sur 9 · <a href="index.html">Carnet de reprise</a></p><h1>Dans quel ordre livrer ?</h1><p>Le même travail, découpé trois fois. La dernière version est celle que l'on exécute.</p></header>
+<main>
+<div class="grille" style="margin-top:1.5rem">
+<div class="bloc"><h3>V1 : l'architecte</h3><ol><li>Sortir de la base statique</li><li>Créer le contexte Cohabitation</li><li>Créer le contexte Population</li><li>Brancher la façade</li><li>Supprimer l'ancien code</li></ol><p><strong>Critique :</strong> rien de visible avant le pas 4.</p></div>
+<div class="bloc"><h3>V2 : le développeur</h3><ol><li>Les 4 pas du graphe Mikado</li><li>Caractériser <code>MoveDinosaur</code></li><li>Écrire <code>Relocation</code></li><li>Écrire le double run</li><li>Écrire <code>Species</code> et la règle</li><li>Traiter les données initiales</li></ol><p><strong>Critique :</strong> faisable, mais découpé par classe.</p></div>
+<div class="bloc vert"><h3>V3 : le parcours</h3><ol><li>Je déplace un dinosaure, comme avant</li><li>Un dinosaure inconnu est refusé clairement</li><li>Un déplacement dangereux est refusé</li><li>Un ajout dangereux est refusé</li><li>L'écran m'explique le refus</li></ol><p><strong>Retenue :</strong> chaque ligne se livre et se montre.</p></div></div>
+<h2>La V3, prête à être lancée</h2>
+<div class="tab"><table><thead><tr><th>Story</th><th>Dépend de</th><th>Critère d'acceptation</th><th>Risque</th></tr></thead><tbody><tr><td>1. Déplacer comme avant</td><td>graphe Mikado, pas 1 à 4</td><td>double run sans écart, avec au moins 200 déplacements réels</td><td>moyen</td></tr><tr><td>2. Refuser un inconnu</td><td>1</td><td>l'API n'annonce plus de succès, un test le prouve</td><td>faible</td></tr><tr><td>3. Refuser un déplacement dangereux</td><td>1, et la règle validée par la direction</td><td>Rex ne peut pas rejoindre Ducky</td><td><strong>élevé</strong> : les données initiales violent la règle</td></tr><tr><td>4. Refuser un ajout dangereux</td><td>3</td><td>même règle, même message</td><td>faible</td></tr><tr><td>5. Expliquer le refus</td><td>3</td><td>le message nomme les deux espèces</td><td>faible</td></tr></tbody></table></div>
+<p class="note">Les règles recopiées dans le front (étape 1) ne sont dans aucune story. À décider avec la direction : les remplacer, ou les laisser. <span class="e demander">à demander</span></p>
+<nav class="suite"><a href="05-mikado.html">← Graphe Mikado</a><a href="07-plan.html">Plan →</a></nav>
+</main>
+</body>
+</html>

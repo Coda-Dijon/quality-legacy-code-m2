@@ -2,7 +2,7 @@
 routeAlias: kata-3
 layout: section
 kata: 3
-image: logo-carre.webp
+image: illustrations/billet.svg
 ---
 
 # La billetterie
@@ -13,6 +13,8 @@ Prouver que le remplaçant répond pareil.
 
 # Les guichets restent ouverts
 
+<Vignette image="illustrations/billet.svg" />
+
 - Le calcul des tarifs est **illisible**, il faut le remplacer
 - La billetterie vend **toute la journée**
 - Une erreur de prix se voit **tout de suite**
@@ -22,6 +24,40 @@ Prouver que le remplaçant répond pareil.
 L'ancien code s'exécute très bien. Alors, où est le **risque** ?
 
 </div>
+
+---
+class: code-long
+---
+
+# Le prix d'une journée
+
+```csharp
+// price for ONE person, in cents
+public int Calc(string type, int a, int nb, bool res, DayOfWeek d)
+{
+    int p = 0;
+    if (type == "DAY")
+    {
+        if (a < 4) { p = 0; }
+        else
+        {
+            if (a < 13) { p = 6000; }
+            else
+            {
+                if (a >= 65) { p = 8000; }
+                else { p = 10000; }
+            }
+            if (d == DayOfWeek.Saturday || d == DayOfWeek.Sunday) { p = p + 1500; }
+            if (res && d == DayOfWeek.Wednesday) { p = p / 2; }
+            if (nb > 10) { p = p - p * 20 / 100; }
+        }
+    }
+    // ... et le safari
+```
+
+<!--
+Les deux écarts sont visibles ici : `nb > 10`, et la ligne des résidents. Ne rien dire, le double run les trouvera.
+-->
 
 ---
 
@@ -46,6 +82,69 @@ lien: katas/ticket-office/README.md
 4. Lance le **double run** sur toutes les visites possibles
 
 <div class="pancarte mt-6">Tes tests sont verts. Tu bascules ?</div>
+
+---
+layout: avant-apres
+colonnes: false
+---
+
+# La façade
+
+::avant::
+
+```csharp
+// Booth
+_pricing.Calc(type, age, groupSize, resident, day)
+```
+
+::apres::
+
+```csharp
+// Booth
+_pricing.PriceFor(type, new Visit(age, groupSize, resident, day))
+
+public class Pricing
+{
+    private readonly LegacyPricing _legacy = new();
+
+    public int PriceFor(string type, Visit visit) =>
+        _legacy.Calc(type, visit.Age, visit.GroupSize, visit.Resident, visit.Day);
+}
+```
+
+::note::
+
+Rien ne change pour les visiteurs, mais il existe un **endroit unique** où choisir.
+
+---
+layout: avant-apres
+colonnes: false
+---
+
+# Le double run
+
+::avant::
+
+```csharp
+public int PriceFor(string type, Visit visit) =>
+    _legacy.Calc(type, visit.Age, visit.GroupSize, visit.Resident, visit.Day);
+```
+
+::apres::
+
+```csharp
+public int PriceFor(string type, Visit visit)
+{
+    var legacy = _legacy.Calc(type, visit.Age, visit.GroupSize, visit.Resident, visit.Day);
+    if (type == "DAY") Compare(visit, legacy, _day.PriceFor(visit));
+
+    return legacy;
+}
+```
+
+::note::
+
+Le nouveau calcul travaille, mais c'est **l'ancien** qui répond.
 
 ---
 layout: correction
@@ -105,6 +204,79 @@ lien: katas/ticket-office/README.md
 Pour ne pas mélanger deux changements : si un prix bouge pendant la bascule, on doit savoir que c'est une erreur de migration.
 Étape 7 en bonus pour les plus rapides.
 -->
+
+---
+layout: avant-apres
+---
+
+# La brochure, devenue du code
+
+::avant::
+
+```csharp
+if (a < 4) { p = 0; }
+else
+{
+    if (a < 13) { p = 6000; }
+    else
+    {
+        if (a >= 65) { p = 8000; }
+        else { p = 10000; }
+    }
+    // week-end, résidents, groupes
+}
+```
+
+::apres::
+
+```csharp
+if (visit.Age < 4) return 0;
+
+var price = BasePrice(visit.Age);
+// week-end, résidents, groupes
+return price;
+
+int BasePrice(int age) => age switch
+{
+    < 13 => 6000,
+    < 65 => 10000,
+    _ => 8000
+};
+```
+
+::note::
+
+Chaque règle a un **nom**, et un test.
+
+---
+layout: avant-apres
+colonnes: false
+---
+
+# La bascule
+
+::avant::
+
+```csharp
+var legacy = _legacy.Calc(type, visit.Age, visit.GroupSize, visit.Resident, visit.Day);
+if (type == "DAY") Compare(visit, legacy, _day.PriceFor(visit));
+
+return legacy;
+```
+
+::apres::
+
+```csharp
+public int PriceFor(string type, Visit visit) => type switch
+{
+    "DAY" => _day.PriceFor(visit),
+    _ => _legacy.Calc(type, visit.Age, visit.GroupSize, visit.Resident, visit.Day)
+};
+```
+
+::note::
+
+Revenir en arrière ? **Une ligne** à enlever. Le safari attend son tour.
 
 ---
 layout: atelier

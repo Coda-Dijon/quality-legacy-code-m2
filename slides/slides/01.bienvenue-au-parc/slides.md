@@ -58,6 +58,34 @@ Le danger est aussi **social** : qui sait encore ?
 
 ---
 
+# Et celui-ci, il te rassure ?
+
+```csharp
+public bool CanSpeciesCoexist(string species1, string species2)
+{
+    // Logique complexe et inutile pour déterminer la coexistence
+    int compatibilityScore = 0;
+    if (species1 == "T-Rex" || species2 == "T-Rex") { compatibilityScore -= 10; }
+    if (species1 == "Velociraptor" || species2 == "Velociraptor") { compatibilityScore -= 5; }
+    if (species1 == "Triceratops" || species2 == "Triceratops") { compatibilityScore += 5; }
+    return compatibilityScore >= 0;
+}
+```
+
+<v-clicks>
+
+- Qui a choisi **-10** ? Et pourquoi pas -8 ?
+- Que se passe-t-il pour **deux** vélociraptors ?
+
+</v-clicks>
+
+<!--
+Extrait réel de ParkService, accolades resserrées.
+Ne pas répondre à la deuxième question : elle revient au module 6.
+-->
+
+---
+
 # Un problème, trois visages
 
 | Enjeu | Ce qu'on observe | Ce que ça coûte |
@@ -142,6 +170,8 @@ layout: correction
 ---
 
 # Tu le mets en production ?
+
+<Vignette image="t-rex.webp" />
 
 <v-clicks>
 

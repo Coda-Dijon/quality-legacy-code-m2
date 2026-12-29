@@ -151,3 +151,6 @@
   --slidev-code-font-size: 13px;
   --slidev-code-line-height: 18px;
 }
+
+/* Un tableau de neuf lignes sur une slide */
+.tableau-dense td, .tableau-dense th { padding: 0.24rem 0.6rem !important; font-size: 0.92rem; }

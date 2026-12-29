@@ -2,7 +2,7 @@
 routeAlias: module-7
 layout: section
 module: 7
-image: diplodocus.webp
+image: illustrations/couture.svg
 ---
 
 # Les seams dans le parc
@@ -28,6 +28,8 @@ Faire formuler l'explication par les étudiants avant de continuer.
 ---
 
 # Le coupable
+
+<Vignette image="t-rex.webp" />
 
 ```csharp {all|3}
 public static class DataAccessLayer
@@ -65,27 +67,98 @@ Michael Feathers, *Working Effectively with Legacy Code*
 
 ---
 
-# Garder l'ancien chemin ouvert
+# Reprendre la main
 
-```csharp
-public ParkService() : this(new Database()) { }
+<div class="grid grid-cols-2 gap-8">
 
-public ParkService(Database database)
-{
-    // ...
-}
-```
+<div class="bloc rouge">
 
-<v-clicks>
+### Le tunnel
 
-- Les appelants actuels **ne changent pas**
-- Les tests reçoivent **leur** base
-- On supprimera l'ancien constructeur **plus tard**, quand plus personne ne l'appelle
+- Je change une ligne, trois endroits cassent
+- Je répare, deux autres cassent
+- Le soir : 40 fichiers modifiés, rien ne compile
 
-</v-clicks>
+</div>
+
+<div v-click class="bloc">
+
+### La méthode Mikado
+
+- J'essaie, **pour apprendre** ce qui casse
+- Je le note, puis j'**annule**
+- Je recommence par ce qui bloquait
+
+</div>
+
+</div>
+
+<div v-click class="pancarte mt-8">Le vrai résultat d'un essai, c'est la liste de ses impacts</div>
 
 <!--
-Extrait volontairement incomplet : c'est la direction, pas la solution. La console VB.NET et l'API appellent toujours le constructeur vide et DataAccessLayer.Init.
+Le nom vient du jeu : on retire d'abord les baguettes que rien ne retient.
+Référence : Ola Ellnestam et Daniel Brolund, « The Mikado Method ».
+-->
+
+---
+clicks: 6
+---
+
+# La méthode Mikado
+
+<div class="grid grid-cols-[1fr_32rem] gap-6 items-center">
+
+<div>
+
+1. Fixe un **but**
+2. Essaie, **naïvement**
+3. Note ce qui **bloque**
+4. **Annule** tout
+5. Recommence depuis un **prérequis**
+6. Rien ne bloque ? **Commit**
+
+</div>
+
+<Mikado :clic="$clicks" class="w-full" />
+
+</div>
+
+<!--
+Au clic : l'essai échoue, on note que le raptor est dans l'enclos. On essaie de le déplacer : deux nouveaux blocages.
+Les feuilles d'abord, puis on remonte, et le but tombe tout seul.
+Le graphe se lit de haut en bas, le travail se fait de bas en haut.
+-->
+
+---
+layout: statement
+---
+
+# Annuler, ce n'est pas perdre son travail
+
+Le code s'efface, le **graphe** reste
+
+---
+layout: atelier
+mode: Étape 5
+enonce: 05-mikado.html
+lien: remediation/05-mikado.md
+---
+
+# Ton graphe Mikado
+
+Le but : **deux classes de tests en parallèle**.
+
+1. Sur papier : quels fichiers vont casser ?
+2. Un premier essai, à la main. **Note** les erreurs, puis annule
+3. Continue avec l'agent, jusqu'aux **feuilles**
+4. Compare le graphe avec ta prédiction
+
+<div class="pancarte mt-4">À la fin : un graphe, et zéro ligne de code modifiée</div>
+
+<!--
+Annuler : git restore . pour les fichiers suivis. Les nouveaux fichiers se suppriment à part, après un git status.
+Essai le plus fréquent : rendre _db non statique. Le compilateur s'arrête à la première erreur et cache le reste : essai trop gros.
+Beaucoup oublient la console en VB.NET. Leur demander ce qu'ils ont lancé pour vérifier.
 -->
 
 ---
@@ -94,7 +167,7 @@ layout: atelier
 
 # Libère le parc
 
-Sors de `DataAccessLayer` statique :
+Suis ton graphe, **des feuilles vers le but** :
 
 - par **petits pas**, chacun compilable
 - tests de caractérisation **verts à chaque commit**
@@ -111,7 +184,131 @@ Si un pas dépasse quelques minutes sans revenir au vert : annuler, et faire plu
 layout: correction
 ---
 
+# Ce que le parc a répondu
+
+<div class="grid grid-cols-[1fr_33rem] gap-6 items-center">
+
+<div class="text-base">
+
+**Essai** : `ParkService` exige une base
+
+```text
+Program.cs:24  CS7036
+Program.vb:7   BC30455
+Tests.cs:13    CS7036
+```
+
+L'API, les tests, et une **console** que personne n'avait citée.
+
+<div v-click class="pancarte mt-3">4 pas, tous livrables</div>
+
+</div>
+
+<Mikado exemple="parc" class="w-full" />
+
+</div>
+
+<!--
+Page complète : carnet/05-mikado.html dans le carnet de référence.
+Chaque pas a été rejoué : build vert, tests verts, console qui fonctionne. Après le pas 4, deux classes de tests passent en parallèle.
+Le second constructeur garde l'ancien : c'est lui qui évite de casser l'API et la console.
+-->
+
+---
+layout: avant-apres
+---
+
+# Garder l'ancien chemin ouvert
+
+::avant::
+
+```csharp
+public ParkService()
+{
+    DataAccessLayer.Init();
+    Init();
+}
+
+// partout dans la classe
+DataAccessLayer._db.Zones
+```
+
+::apres::
+
+```csharp
+private readonly Database? _own;
+private Database Db =>
+    _own ?? DataAccessLayer._db;
+
+public ParkService() { /* inchangé */ }
+
+public ParkService(Database database) =>
+    _own = database;
+
+// partout dans la classe
+Db.Zones
+```
+
+::note::
+
+L'API et la console **ne changent pas**. Les tests, eux, apportent leur base.
+
+<!--
+C'est un Parameterize Constructor, avec un repli sur l'ancien chemin.
+Piège : écrire `ParkService() : this(new Database())` a l'air plus propre, mais la console VB.NET appelle DataAccessLayer.Init juste après avoir créé le service. Elle remplirait alors un autre parc.
+Les méthodes de DataAccessLayer reçoivent aussi la base en paramètre.
+Vérifié avec trois classes de tests en parallèle.
+-->
+
+---
+layout: avant-apres
+---
+
+# Chaque test a son parc
+
+::avant::
+
+```csharp
+public ParkServiceTests()
+{
+    _parkService = new ParkService();
+}
+
+[Fact]
+public void TestZoneToggle()
+{
+    // efface le parc des autres tests
+    DataAccessLayer.Init(new Database());
+    // ...
+}
+```
+
+::apres::
+
+```csharp
+private readonly ParkService _park =
+    new(new Database());
+
+[Fact]
+public void Lists_every_zone()
+{
+    _park.AddZone("Paddock 9", true);
+
+    Assert.Single(_park.GetAllZones());
+}
+```
+
+::note::
+
+xUnit crée une instance de la classe **par test** : plus rien à partager.
+
+---
+layout: correction
+---
+
 # Ton plus petit pas
+
+<Vignette image="illustrations/couture.svg" />
 
 - Quel a été ton plus petit pas **utile** ?
 - Combien de fois as-tu **annulé** ?

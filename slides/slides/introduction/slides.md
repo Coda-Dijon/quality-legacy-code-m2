@@ -27,6 +27,46 @@ Le parc gère ses zones et ses dinosaures avec une application interne.
 </div>
 
 ---
+
+# Le tableau de bord du parc
+
+<div class="grid grid-cols-[1fr_15rem] gap-10 items-center">
+
+<Ecran image="ecran-dashboard.webp" class="max-h-[23rem]" />
+
+<div>
+
+<v-clicks>
+
+- **33** dinosaures
+- **3** zones ouvertes
+- Une sécurité... **critique**
+
+</v-clicks>
+
+</div>
+
+</div>
+
+---
+
+# Les zones et leurs occupants
+
+<div class="grid grid-cols-2 gap-7">
+
+<Ecran image="ecran-zones.webp" url="localhost:3000/zones" />
+
+<div v-click>
+
+<Ecran image="ecran-dinosaurs.webp" url="localhost:3000/dinosaurs" />
+
+</div>
+
+</div>
+
+<div v-click class="pancarte mt-6">Carnivores et herbivores, dans la même zone</div>
+
+---
 layout: statement
 ---
 
@@ -36,6 +76,30 @@ La direction du parc
 
 <!--
 C'est LE fil rouge : toute la suite sert à livrer cette demande sans rien casser, et à le prouver.
+-->
+
+---
+routeAlias: architecture
+---
+
+# Le parc, vu de loin
+
+<C4 niveau="contexte" class="w-full" />
+
+<!--
+Modèle C4 de Simon Brown : on zoome d'un niveau à chaque slide. Contexte, puis conteneurs. Le niveau composants arrive au module 4, après l'exploration.
+-->
+
+---
+
+# Ce qui tourne
+
+<C4 niveau="conteneurs" class="w-full" />
+
+<!--
+Un conteneur, dans C4, est une application qui s'exécute. Rien à voir avec Docker.
+Il n'y a pas de base de données : redémarrer l'API remet le parc à zéro.
+La console et l'API embarquent la même bibliothèque, JurassicCode, mais chacune a son propre parc en mémoire.
 -->
 
 ---
@@ -81,6 +145,8 @@ C'est LE fil rouge : toute la suite sert à livrer cette demande sans rien casse
 ---
 
 # Comment on travaille
+
+<Vignette image="tyrolienne.webp" />
 
 - On **mesure** avant de changer
 - On **livre** souvent, même petit

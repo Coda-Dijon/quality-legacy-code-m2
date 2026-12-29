@@ -1,7 +1,7 @@
 ---
 routeAlias: conclusion
 layout: section
-image: t-rex.webp
+image: rien-senti.webp
 ---
 
 # Tu es encore en vie
@@ -26,6 +26,8 @@ Chaque équipe présente :
 ---
 
 # Ce qu'on retient
+
+<Vignette image="raptor.webp" />
 
 <v-clicks>
 
@@ -88,6 +90,8 @@ routeAlias: checklist
 ---
 
 # Pour aller plus loin
+
+<Vignette image="bienvenue.webp" />
 
 - Michael Feathers, *Working Effectively with Legacy Code*
 - Adam Tornhill, *Your Code as a Crime Scene*

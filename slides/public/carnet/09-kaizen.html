@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaizen · Jurassic Code</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Josefin+Sans:wght@700&family=Quicksand:wght@500;700&display=swap">
+<link rel="stylesheet" href="carnet.css">
+
+</head>
+<body>
+<header><p class="fil">Étape 9 sur 9 · <a href="index.html">Carnet de reprise</a></p><h1>Que change-t-on dans notre façon de faire ?</h1><p>Une rétro avec l'agent, à partir de ce qui s'est vraiment passé. Une seule amélioration est retenue.</p></header>
+<main>
+<h2>Ce qui s'est bien passé</h2>
+<ul><li>Le graphe Mikado a rendu chaque pas livrable</li><li>Demander une preuve a révélé les visiteurs tirés au hasard</li></ul>
+<h2>Où il a fallu reprendre la main</h2>
+<div class="tab"><table><thead><tr><th>Ce que l'agent a fait</th><th>Comment on l'a vu</th><th>La cause</th></tr></thead><tbody><tr><td>Proposer <code>ParkService() : this(new Database())</code>, qui aurait vidé le parc de la console VB.NET</td><td>en cherchant tous les appelants, pas seulement ceux en C#</td><td>les appelants n'avaient pas été listés avant de changer</td></tr><tr><td>Annoncer « 500 déplacements identiques »</td><td>en comptant les déplacements réels : 35</td><td>le critère ne demandait que zéro écart</td></tr></tbody></table></div>
+<h2>Les améliorations possibles</h2>
+<div class="grille"><div class="bloc vert"><h3>Retenue</h3><p>Dans chaque critère d'acceptation, dire <strong>ce qui doit avoir été exercé</strong>, pas seulement ce qui ne doit pas échouer.</p></div><div class="bloc"><h3>En attente</h3><p>Une règle « chercher aussi dans les <code>.vb</code> ». Utile ici, mais le graphe Mikado l'aurait trouvé.</p></div><div class="bloc rouge"><h3>Écartée</h3><p>Un agent spécialisé dans la relecture. Trop lourd pour ce parc.</p></div></div>
+<p class="note">Chaque consigne ajoutée occupe la mémoire de l'agent. En ajouter une, c'est aussi se demander laquelle retirer.</p>
+<nav class="suite"><a href="08-verification.html">← Vérification</a><a href="index.html">Le carnet →</a></nav>
+</main>
+</body>
+</html>

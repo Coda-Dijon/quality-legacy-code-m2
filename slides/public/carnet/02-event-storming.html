@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Storming · Jurassic Code</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Josefin+Sans:wght@700&family=Quicksand:wght@500;700&display=swap">
+<link rel="stylesheet" href="carnet.css">
+
+</head>
+<body>
+<header><p class="fil">Étape 2 sur 9 · <a href="index.html">Carnet de reprise</a></p><h1>Que se passe-t-il dans le parc ?</h1><p>Les événements du métier, dans l'ordre où ils arrivent. Un brouillon, à corriger devant le mur avec la direction.</p></header>
+<main>
+<p>Le temps va de <strong>gauche à droite</strong>. Un trait vertical suit chaque événement pivot. <a href="historique.html">Historique de ce tableau</a></p><div class="legende"><div class="st evt" style="--x:1">Événement, au passé</div><div class="st evt pivot" style="--x:1">Événement pivot</div><div class="st acteur" style="--x:1">Acteur</div><div class="st commande" style="--x:1">Commande</div><div class="st regle" style="--x:1">Règle</div><div class="st vue" style="--x:1">Read model</div><div class="st hotspot" style="--x:1">Hotspot</div><div class="st evt absent" style="--x:1">Absent du code</div><div class="ctx zones">Bounded context candidat</div></div>
+<h2>Big Picture : l'histoire du parc</h2><div class="mur" tabindex="0"><div class="frise" style="--n:8"><i class="titre-ctx" style="grid-column:1"></i><div class="phase" style="grid-column:1/3">Préparer</div>
+<div class="phase" style="grid-column:3/7">Accueillir et déplacer</div>
+<div class="phase" style="grid-column:7/9">Surveiller</div>
+<div class="ctx zones" style="grid-column:1/3"><b>Zones</b></div>
+<div class="ctx population" style="grid-column:3/4"><b>Population</b></div>
+<div class="ctx cohabitation" style="grid-column:4/6"><b>Cohabitation</b></div>
+<div class="ctx population" style="grid-column:6/7"><b>Population</b></div>
+<div class="ctx securite" style="grid-column:7/9"><b>Sécurité</b></div>
+<i class="ligne" style="--x:2"></i>
+<i class="ligne" style="--x:6"></i>
+<div class="st acteur qui" style="--x:1">Équipe du parc</div>
+<div class="st evt quoi" style="--x:1">Zone ajoutée</div>
+<div class="st evt quoi pivot" style="--x:2">Zone ouverte</div>
+<div class="st evt quoi" style="--x:3">Dinosaure ajouté</div>
+<div class="st evt quoi" style="--x:4">Compatibilité vérifiée</div>
+<div class="st evt quoi absent" style="--x:5">Cohabitation refusée</div>
+<div class="st evt quoi pivot" style="--x:6">Dinosaure déplacé</div>
+<div class="st evt quoi" style="--x:7">Alerte affichée</div>
+<div class="st evt quoi" style="--x:8">Zone fermée</div>
+<div class="st hotspot doute" style="--x:1">Qui fait quoi ? L'application n'identifie personne</div>
+<div class="st hotspot doute" style="--x:2">Ouverte aux visiteurs, ou aux dinosaures ?</div>
+<div class="st hotspot doute" style="--x:3">Dernier repas : saisi ici, puis jamais mis à jour ?</div>
+<div class="st hotspot doute" style="--x:4">Rien n'oblige à vérifier avant d'agir</div>
+<div class="st hotspot doute" style="--x:5">C'est la demande de la direction</div>
+<div class="st hotspot doute" style="--x:6">Un inconnu « déplacé avec succès » ?</div>
+<div class="st hotspot doute" style="--x:7">Trop tard : ils sont déjà ensemble</div>
+<div class="st hotspot doute" style="--x:8">On peut encore en sortir : voulu ?</div></div></div>
+<h2>Le process : déplacer un dinosaure</h2><div class="mur" tabindex="0"><div class="frise" style="--n:8"><i class="titre-ctx" style="grid-column:1"></i><div class="phase" style="grid-column:1/7">Décider, puis déplacer</div>
+<div class="phase" style="grid-column:7/9">Réagir</div>
+<div class="ctx population" style="grid-column:1/4"><b>Population</b></div>
+<div class="ctx zones" style="grid-column:4/5"><b>Zones</b></div>
+<div class="ctx cohabitation" style="grid-column:5/6"><b>Cohabitation</b></div>
+<div class="ctx population" style="grid-column:6/7"><b>Population</b></div>
+<div class="ctx securite" style="grid-column:7/9"><b>Sécurité</b></div>
+<i class="ligne" style="--x:6"></i>
+<div class="st vue quoi" style="--x:1">Zones et occupants<small>GetAllZones</small></div>
+<div class="st acteur quoi" style="--x:2">Équipe du parc</div>
+<div class="st commande quoi" style="--x:3">Déplacer un dinosaure<small>Class1.cs:69</small></div>
+<div class="st regle quoi" style="--x:4">La zone d'arrivée est ouverte<small>Class1.cs:80</small></div>
+<div class="st regle quoi absent" style="--x:5">Les espèces peuvent cohabiter</div>
+<div class="st evt quoi pivot" style="--x:6">Dinosaure déplacé</div>
+<div class="st regle quoi" style="--x:7">Dès que carnivores et herbivores sont ensemble<small>ParkStatus.tsx:144</small></div>
+<div class="st evt quoi" style="--x:8">Alerte affichée</div>
+<div class="st evt sinon absent" style="--x:4">Sinon : déplacement refusé</div>
+<div class="st evt sinon absent" style="--x:5">Sinon : cohabitation refusée</div>
+<div class="st hotspot doute" style="--x:4">Le refus est une erreur technique, pas un fait métier</div>
+<div class="st hotspot doute" style="--x:5">Trois règles dans le produit : laquelle est vraie ?</div>
+<div class="st hotspot doute" style="--x:7">Pourquoi pas la même règle que Cohabitation ?</div></div></div>
+<p class="note">Population apparaît deux fois : elle demande, les autres contextes répondent, puis elle agit. La règle qui manque est à la place exacte de la demande de la direction.</p>
+<h2>Les événements pivots</h2>
+<div class="tab"><table><thead><tr><th>Pivot</th><th>Avant</th><th>Après</th><th>Indice</th></tr></thead><tbody><tr><td><strong>Zone ouverte</strong></td><td>on prépare un lieu vide</td><td>des dinosaures peuvent arriver</td><td>aucun ajout sans zone ouverte (<code>Class1.cs:46</code>)</td></tr><tr><td><strong>Dinosaure déplacé</strong></td><td>on peut encore refuser</td><td>on ne peut plus que réagir</td><td>l'alerte se calcule sur les occupants déjà présents (<code>ParkStatus.tsx:144</code>)</td></tr></tbody></table></div>
+<h2>Pourquoi ces frontières ?</h2>
+<div class="tab"><table><thead><tr><th>Contexte candidat</th><th>Indice</th><th>Ce qui reste à confirmer</th></tr></thead><tbody><tr><td><strong>Zones</strong></td><td>parle d'accès, jamais d'espèces</td><td>la billetterie a-t-elle sa propre idée d'une zone ? <span class="e demander">à demander</span></td></tr><tr><td><strong>Population</strong></td><td>une seule chose change : l'occupation d'une zone</td><td>les transferts sont-ils planifiés ? <span class="e demander">à demander</span></td></tr><tr><td><strong>Cohabitation</strong></td><td>des règles sans aucun état, qui répondent à une question</td><td>qui décide de la règle ? <span class="e demander">à demander</span></td></tr><tr><td><strong>Sécurité</strong></td><td>ses propres mots (<code>Stable</code>, <code>Warning</code>, <code>Critical</code>) et sa propre règle</td><td>fermer une zone, est-ce une réponse à l'alerte ? <span class="e suppose">supposé</span></td></tr></tbody></table></div>
+<p><strong>Et les soins ?</strong> <code>LastFed</code> et <code>IsSick</code> existent, mais aucun événement ne les fait vivre. Trop peu pour dessiner un contexte <span class="e demander">à demander</span></p>
+<h2>À préparer pour la séance avec la direction</h2>
+<ol><li>Raconter la frise de gauche à droite, et demander où elle se trompe</li><li>S'arrêter sur chaque pivot : est-ce bien là que tout change ?</li><li>Faire raconter le dernier déplacement qui s'est mal passé</li></ol>
+<nav class="suite"><a href="01-produit.html">← Discovery fonctionnelle</a><a href="03-technique.html">Discovery technique →</a></nav>
+</main>
+</body>
+</html>

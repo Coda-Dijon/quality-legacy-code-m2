@@ -2,7 +2,7 @@
 routeAlias: module-10
 layout: section
 module: 10
-image: calculs.webp
+image: illustrations/cadran.svg
 ---
 
 # Le dashboard

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discovery fonctionnelle · Jurassic Code</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Josefin+Sans:wght@700&family=Quicksand:wght@500;700&display=swap">
+<link rel="stylesheet" href="carnet.css">
+
+</head>
+<body>
+<header><p class="fil">Étape 1 sur 9 · <a href="index.html">Carnet de reprise</a></p><h1>Que fait le parc, et avec quels mots ?</h1><p>Vue d'ensemble du produit, reconstituée à partir de l'application et du code.</p></header>
+<main>
+<h2>Le produit en quatre écrans</h2>
+<div class="grille">
+<div class="bloc"><h3>Dashboard</h3><p>État des zones, population, sécurité. Lecture seule.</p></div>
+<div class="bloc"><h3>Zones</h3><p>Créer, ouvrir et fermer une zone, voir ses occupants.</p></div>
+<div class="bloc"><h3>Dinosaurs</h3><p>Filtrer, ajouter et déplacer un dinosaure.</p></div>
+<div class="bloc"><h3>Compatibility</h3><p>Demander si deux espèces peuvent cohabiter.</p></div>
+</div>
+<h2>Les fonctionnalités, par complexité</h2>
+<div class="tab"><table><thead><tr><th>Complexité</th><th>Fonctionnalité</th><th>Pourquoi</th><th>Preuve</th></tr></thead><tbody><tr><td>Simple</td><td>Lister les zones</td><td>lecture seule</td><td><code>ParkController.cs:15</code></td></tr><tr><td>Simple</td><td>Ouvrir ou fermer une zone</td><td>un booléen inversé. Une zone inconnue est ignorée en silence</td><td><code>Class1.cs:110</code></td></tr><tr><td>Moyenne</td><td>Ajouter un dinosaure</td><td>zone ouverte exigée, aucune règle de cohabitation</td><td><code>Class1.cs:41</code></td></tr><tr><td>Complexe</td><td>Déplacer un dinosaure</td><td>deux zones, un état partagé, un échec silencieux</td><td><code>Class1.cs:69</code></td></tr><tr><td>Complexe</td><td>Vérifier une compatibilité</td><td>trois règles différentes dans le produit</td><td><code>Class1.cs:122</code>, <code>ParkStatus.tsx:144</code>, <code>Compatibility.tsx</code></td></tr></tbody></table></div>
+<h2>Le parcours qui compte : déplacer un dinosaure</h2>
+<ol><li>Depuis <strong>Zones</strong> ou <strong>Dinosaurs</strong>, cliquer sur « Move Dinosaur »</li><li>Choisir la zone d'arrivée (<code>MoveDinosaurForm.tsx:40</code>)</li><li>L'API reçoit <code>POST /Park/MoveDinosaur</code> (<code>ParkController.cs:58</code>)</li><li>L'écran recharge toutes les zones</li></ol>
+<p class="note">Si le dinosaure n'existe pas dans la zone de départ, l'API répond quand même « Dinosaur moved successfully » <span class="e prouve">prouvé</span></p>
+<h2>Le glossaire, et ses écarts</h2>
+<div class="tab"><table><thead><tr><th>Le métier</th><th>Front</th><th>API</th><th>Stockage</th><th>Écart</th></tr></thead><tbody><tr><td>Nom</td><td><code>name</code></td><td><code>Name</code></td><td><code>CodeName</code></td><td>deux mots</td></tr><tr><td>Régime</td><td><code>isCarnivorous</code></td><td><code>IsCarnivorous</code></td><td><code>IsVegan</code></td><td><strong>sens inversé</strong></td></tr><tr><td>Santé</td><td><code>isSick</code></td><td><code>IsSick</code></td><td><code>HealthStatus</code></td><td>booléen contre texte</td></tr><tr><td>Dernier repas</td><td><code>lastFed</code></td><td><code>LastFed</code></td><td><code>FeedingTime</code></td><td>deux mots</td></tr><tr><td>Zone ouverte</td><td><code>isOpen</code></td><td><code>IsOpen</code></td><td><code>AccessStatus</code></td><td>deux mots</td></tr><tr><td>Tyrannosaure</td><td>les deux</td><td><code>T-Rex</code></td><td><code>Tyrannosaurus Rex</code></td><td><strong>deux noms, deux réponses</strong></td></tr></tbody></table></div>
+<h2>Ce qui trompe l'utilisateur</h2>
+<ul><li>Le nombre de visiteurs est <strong>tiré au hasard</strong> à chaque affichage (<code>ParkStatus.tsx:30</code>) <span class="e prouve">prouvé</span></li><li>La page Compatibility recommande Velociraptor avec Dilophosaurus, et le vérificateur juste au-dessus les refuse <span class="e prouve">prouvé</span></li></ul>
+<h2>Questions pour la direction</h2>
+<ul><li>Fermer une zone, est-ce la fermer aux visiteurs, ou aussi aux dinosaures ? <span class="e demander">à demander</span></li><li>Quelle règle de cohabitation fait foi ? <span class="e demander">à demander</span></li><li>Quels sont les noms officiels des espèces ? <span class="e demander">à demander</span></li></ul>
+<nav class="suite"><a href="index.html">← Le carnet de reprise</a><a href="02-event-storming.html">Event Storming →</a></nav>
+</main>
+</body>
+</html>

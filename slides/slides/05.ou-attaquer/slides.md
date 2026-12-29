@@ -28,6 +28,8 @@ Noter les votes au tableau, sans commenter. On y revient après l'atelier.
 
 # Un hotspot
 
+<Vignette image="meteore.webp" />
+
 <div class="text-center text-4xl font-bold my-10">complexité <span class="text-parc-brique">×</span> fréquence de changement</div>
 
 <v-clicks>
@@ -40,6 +42,8 @@ Noter les votes au tableau, sans commenter. On y revient après l'atelier.
 ---
 
 # L'historique raconte l'équipe
+
+<Vignette image="illustrations/ambre.svg" />
 
 <v-clicks>
 
@@ -97,4 +101,69 @@ styled/index.ts est le plus gros fichier, mais il change peu : il peut attendre.
 Class1.cs change dans 25 commits sur 64, avec 7 auteurs. Le principal, Dennis Nedry, est parti en juin.
 Survoler un point affiche ses chiffres.
 Zone attendue : placer et déplacer un dinosaure, dans ParkService, et la couche d'accès aux données. Une autre zone bien argumentée se discute, mais la fonctionnalité doit passer par elle.
+-->
+
+---
+layout: correction
+---
+
+# La même histoire, dans CodeScene
+
+<div class="grid grid-cols-[19rem_1fr] gap-7 items-center">
+
+<Ecran image="codescene-hotspots.webp" url="codescene.io" lien="https://codescene.io/projects/89864" />
+
+<div>
+
+- Un cercle : un fichier. Sa taille : le nombre de lignes
+- Plus il est rouge, plus il **change**
+- Le plus gros n'est pas le plus rouge
+
+<div v-click class="pancarte mt-6">Le point rouge, c'est Class1.cs</div>
+
+</div>
+
+</div>
+
+---
+layout: correction
+---
+
+# Pourquoi lui ?
+
+<Ecran image="codescene-fichiers.webp" url="codescene.io" lien="https://codescene.io/projects/89864" class="w-[33rem]" />
+
+<div v-click class="mt-4">
+
+*Deep, Nested Complexity* : des branches dans des branches. Tu sauras bientôt par laquelle commencer.
+
+</div>
+
+---
+layout: correction
+---
+
+# Et si Nedry s'en va ?
+
+<div class="grid grid-cols-[27rem_1fr] gap-7 items-center">
+
+<Ecran image="codescene-depart.webp" url="codescene.io" lien="https://codescene.io/projects/89864" />
+
+<div>
+
+En rouge, ce que l'équipe **ne connaît plus**.
+
+<div v-click>
+
+Il est parti en juin. Le code, lui, est resté.
+
+</div>
+
+</div>
+
+</div>
+
+<!--
+Simulation de départ de CodeScene : Simulations, puis Offboarding. Nedry est l'auteur principal de 15 fichiers.
+Demander qui l'on simulerait dans leur propre équipe.
 -->

@@ -2,7 +2,7 @@
 routeAlias: kata-1
 layout: section
 kata: 1
-image: logo-carre.webp
+image: illustrations/voyage.svg
 ---
 
 # Trip Service
@@ -16,6 +16,42 @@ layout: statement
 # On ne modifie pas du code qui n'est pas couvert par des tests
 
 Seule exception : les refactorings **automatisés** de l'IDE, pour pouvoir écrire ces tests
+
+---
+clicks: 3
+---
+
+# Modifier du legacy : les règles
+
+<Branches :clic="$clicks" class="w-full max-h-[10.2rem]" />
+
+<div class="grid grid-cols-2 gap-8 mt-3">
+
+<div v-click="1" class="bloc">
+
+**Tester** : de la branche la plus **courte** à la plus profonde.
+
+Un peu plus de préparation à chaque test.
+
+</div>
+
+<div v-click="2" class="bloc rouge">
+
+**Refactorer** : de la branche la plus **profonde** à la plus courte.
+
+Le cœur ne dépend de rien d'autre.
+
+</div>
+
+</div>
+
+<div v-click="3" class="pancarte mt-4">La couverture montre la prochaine branche à tester</div>
+
+<!--
+La branche courte sort tôt et demande peu de données : c'est le test le plus facile à écrire.
+Une fois tout couvert, on repart du fond : extraire le cœur d'abord réduit l'imbrication autour.
+Couvert ne veut pas dire vérifié : Stryker le dira à la fin du kata.
+-->
 
 ---
 
@@ -37,11 +73,17 @@ Pour **tester** ce code, il faut que je le modifie.
 
 </div>
 
-<div v-click class="mt-10 text-xl">
+<div v-click class="mt-10">
 
 La sortie : un **seam**, un endroit où l'on peut changer le comportement du programme **sans modifier le code à cet endroit**.
 
 </div>
+
+---
+
+# Un seam
+
+<Seam class="w-full mt-6" />
 
 ---
 class: code-long
@@ -69,34 +111,6 @@ public List<Trip> GetTripsByUser(User.User user)
 ```
 
 <div v-click class="pancarte mt-4">Quelle est la branche la plus courte ? La plus profonde ?</div>
-
----
-
-# Deux sens de lecture
-
-<div class="grid grid-cols-2 gap-8">
-
-<div v-click class="bloc">
-
-### Pour tester
-
-De la branche **la plus courte** à la plus profonde.
-
-Chaque test demande un peu plus de préparation que le précédent.
-
-</div>
-
-<div v-click class="bloc rouge">
-
-### Pour refactorer
-
-De la branche **la plus profonde** à la plus courte.
-
-Le cœur ne dépend de rien d'autre : on peut le simplifier sans tout déplacer.
-
-</div>
-
-</div>
 
 ---
 layout: atelier
@@ -152,10 +166,122 @@ lien: katas/trip-service/README.md
 8. Doute de tes tests, avec Stryker
 
 ---
+layout: avant-apres
+---
+
+# Des tests qui se lisent
+
+::avant::
+
+```csharp
+var user = new User.User();
+user.AddFriend(new User.User());
+user.AddFriend(loggedUser);
+user.AddTrip(portugal);
+user.AddTrip(springfield);
+
+var service = new TestableTripService(loggedUser);
+var trips = service.GetTripsByUser(user);
+
+Assert.Equal(2, trips.Count);
+```
+
+::apres::
+
+```csharp
+var user = AUser()
+    .FriendsWith(AStranger, LoggedUser)
+    .WithTrips(ToPortugal, ToSpringfield)
+    .Build();
+
+Assert.Equal(
+    new[] { ToPortugal, ToSpringfield },
+    new TestableTripService(LoggedUser)
+        .GetTripsByUser(user));
+```
+
+::note::
+
+Un **Test Data Builder** : la préparation raconte la situation.
+
+---
+layout: avant-apres
+---
+
+# L'amitié change de maison
+
+::avant::
+
+```csharp
+bool isFriend = false;
+foreach (User.User friend in user.GetFriends())
+{
+    if (friend.Equals(loggedUser))
+    {
+        isFriend = true;
+        break;
+    }
+}
+if (isFriend)
+{
+    tripList = TripDAO.FindTripsByUser(user);
+}
+```
+
+::apres::
+
+```csharp
+// dans User, né en TDD
+public bool IsFriendWith(User other) =>
+    friends.Contains(other);
+
+// dans TripService
+return user.IsFriendWith(loggedUser)
+    ? FindTripsByUser(user)
+    : new List<Trip>();
+```
+
+::note::
+
+`IsFriendWith` est un **Sprout** : du code neuf, né testé, à côté de l'ancien.
+
+---
 layout: correction
 ---
 
-# Avant, après
+# Tout le service, sous nos yeux
+
+````md magic-move
+```csharp
+public List<Trip> GetTripsByUser(User.User user)
+{
+    List<Trip> tripList = new List<Trip>();
+    User.User loggedUser = UserSession.GetInstance().GetLoggedUser();
+    bool isFriend = false;
+    if (loggedUser != null)
+    {
+        foreach(User.User friend in user.GetFriends())
+        {
+            if (friend.Equals(loggedUser)) { isFriend = true; break; }
+        }
+        if (isFriend) { tripList = TripDAO.FindTripsByUser(user); }
+        return tripList;
+    }
+    else { throw new UserNotLoggedInException(); }
+}
+```
+
+```csharp
+public List<Trip> GetTripsByUser(User.User user)
+{
+    var loggedUser = GetLoggedUser();
+    if (loggedUser == null) throw new UserNotLoggedInException();
+
+    return user.IsFriendWith(loggedUser)
+        ? FindTripsByUser(user)
+        : new List<Trip>();
+}
+```
 
 ```csharp
 public List<Trip> GetTripsByUser(User.User user, User.User loggedUser)
@@ -167,9 +293,11 @@ public List<Trip> GetTripsByUser(User.User user, User.User loggedUser)
         : new List<Trip>();
 }
 ```
+````
 
-- Le seam était un **échafaudage** : on l'a retiré
-- `IsFriendWith` était un **Sprout** : du code neuf, né testé
+<!--
+Trois états : l'original, avec les seams, puis sans. Le seam était un échafaudage, on l'a retiré.
+-->
 
 ---
 layout: atelier

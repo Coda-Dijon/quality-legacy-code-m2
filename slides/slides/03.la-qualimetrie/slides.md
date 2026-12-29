@@ -2,12 +2,12 @@
 routeAlias: module-3
 layout: section
 module: 3
-image: pterodactyle.webp
+image: calculs.webp
 ---
 
 # La qualimétrie
 
-Photographier l'existant, vu d'en haut.
+Photographier l'existant, avec des chiffres.
 
 ---
 layout: atelier
@@ -120,6 +120,48 @@ Le nombre de vulnérabilités bouge avec le temps : relancer npm audit avant la 
 -->
 
 ---
+layout: avant-apres
+---
+
+# La même couverture, pas la même valeur
+
+::avant::
+
+```csharp
+// exécute le code, ne vérifie rien
+[Fact]
+public void TestCompatibility()
+{
+    var park = new ParkService();
+
+    park.CanSpeciesCoexist(
+        "T-Rex", "Velociraptor");
+}
+```
+
+::apres::
+
+```csharp
+// exécute le code, et vérifie
+[Fact]
+public void Keeps_a_T_Rex_away_from_raptors()
+{
+    var park = new ParkService();
+
+    Assert.False(park.CanSpeciesCoexist(
+        "T-Rex", "Velociraptor"));
+}
+```
+
+::note::
+
+Les deux exécutent **les mêmes lignes**. Un seul peut échouer.
+
+<!--
+Exemple écrit pour le cours : le premier test ne vient pas du parc.
+-->
+
+---
 
 # Quality gate : viser le nouveau code
 
@@ -165,4 +207,23 @@ Pour chacun, complète la phrase :
 
 <!--
 Un indicateur sans décision associée est retiré.
+-->
+
+---
+layout: correction
+---
+
+# La moyenne rassure
+
+<Ecran image="codescene-sante.webp" url="codescene.io" lien="https://codescene.io/projects/89864" class="w-[42rem]" />
+
+<div v-click class="mt-5 text-lg">
+
+**9,5** en moyenne, **8,7** sur les fichiers que l'on modifie le plus. Lequel de ces deux chiffres vas-tu rencontrer au travail ?
+
+</div>
+
+<!--
+« Insufficient data » : CodeScene demande plus d'historique pour prioriser la dette. Un outil qui dit qu'il ne sait pas est plutôt fiable.
+Ne pas encore dévoiler quel fichier : c'est la question du module « Où attaquer ? ».
 -->

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discovery technique · Jurassic Code</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Josefin+Sans:wght@700&family=Quicksand:wght@500;700&display=swap">
+<link rel="stylesheet" href="carnet.css">
+<style>meter{width:6rem;vertical-align:middle}</style>
+</head>
+<body>
+<header><p class="fil">Étape 3 sur 9 · <a href="index.html">Carnet de reprise</a></p><h1>De quoi le parc dépend-il vraiment ?</h1><p>La question n'est pas « quelles technologies ? » mais « jusqu'où sommes-nous attachés à chacune ? ».</p></header>
+<main>
+<h2>Ce qui tourne</h2>
+<div class="grille"><div class="bloc"><h3>Front</h3><p>React, TypeScript, Vite. Appelle <code>/api</code>, redirigé vers le port 5080.</p></div><div class="bloc"><h3>API</h3><p>ASP.NET Core sur .NET 10, 7 routes utiles. <code>ParkService</code> est unique et partagé (<code>Startup.cs:23</code>).</p></div><div class="bloc rouge"><h3>Données</h3><p>Des dictionnaires en mémoire. Un redémarrage efface tout.</p></div><div class="bloc nuit"><h3>Console</h3><p>VB.NET. Construit <code>ParkService</code>, puis remplace la base.</p></div></div>
+<h2>La profondeur d'adhérence</h2>
+<div class="tab"><table><thead><tr><th>Dépendance</th><th>Où</th><th>Adhérence</th><th>Si on la retire</th></tr></thead><tbody><tr><td><code>DataAccessLayer._db</code></td><td>16 accès directs dans <code>Class1.cs</code>, sur 13 lignes</td><td><meter min="0" max="4" value="4"></meter> profonde</td><td>tout le service tombe, et les tests avec</td></tr><tr><td><code>new ParkService()</code></td><td><code>Program.cs:24</code>, <code>Program.vb:7</code>, les tests</td><td><meter min="0" max="4" value="3"></meter> large</td><td>API, console et tests ne compilent plus</td></tr><tr><td>styled-components</td><td>15 fichiers du front</td><td><meter min="0" max="4" value="3"></meter> large</td><td>tout l'habillage est à refaire</td></tr><tr><td>Swashbuckle</td><td><code>Startup.cs</code> seulement</td><td><meter min="0" max="4" value="1"></meter> en surface</td><td>plus de page de documentation</td></tr><tr><td>Confluent.Kafka, Polly</td><td>aucun usage en C#</td><td><meter min="0" max="4" value="0"></meter> nulle</td><td>rien</td></tr><tr><td>axios</td><td>aucun import dans le front</td><td><meter min="0" max="4" value="0"></meter> nulle</td><td>rien</td></tr></tbody></table></div>
+<h2>Ce qui aide, ce qui manque</h2>
+<div class="grille"><div class="bloc vert"><h3>On peut s'appuyer sur</h3><ul><li><code>IParkService</code>, une frontière déjà posée</li><li>7 routes seulement, faciles à caractériser</li><li>un client d'API unique, <code>api.ts</code></li></ul></div><div class="bloc rouge"><h3>Il faudra construire</h3><ul><li>un pipeline : le dépôt n'en a pas pour l'application</li><li>un filet : 3 tests, et <code>GetDinosaursInZone</code> perd l'espèce sans qu'aucun ne le voie</li></ul></div></div>
+<h2>Décisions à prendre</h2>
+<ul><li>La base statique est l'adhérence la plus profonde : la traiter <strong>avant</strong> tout double run, qui demande deux parcs</li><li>Retirer Kafka, Polly et axios : sans risque connu, à vérifier par un build <span class="e suppose">supposé</span></li><li>La console sert-elle encore ? <span class="e demander">à demander</span></li></ul>
+<nav class="suite"><a href="02-event-storming.html">← Event Storming</a><a href="04-strategie.html">Stratégie →</a></nav>
+</main>
+</body>
+</html>
