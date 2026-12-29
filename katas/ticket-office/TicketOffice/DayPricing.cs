@@ -3,7 +3,7 @@ namespace TicketOffice;
 public class DayPricing
 {
     private const int WeekendSupplement = 1500;
-    private const int GroupThreshold = 10;
+    private const int GroupThreshold = 11; // same as legacy, the brochure says 10
 
     public int PriceFor(Visit visit)
     {
@@ -11,6 +11,7 @@ public class DayPricing
 
         var price = BasePrice(visit.Age);
         if (IsWeekend(visit.Day)) price += WeekendSupplement;
+        if (visit.Resident && visit.Day == DayOfWeek.Wednesday) price /= 2;
         if (visit.GroupSize >= GroupThreshold) price = price * 80 / 100;
 
         return price;

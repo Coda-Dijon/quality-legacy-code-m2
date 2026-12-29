@@ -5,13 +5,13 @@ namespace TicketOffice.Tests;
 public class DoubleRunTest
 {
     [Fact]
-    public void Both_versions_disagree_on_some_visits()
+    public void Day_tickets_cost_the_same_with_both_versions()
     {
         var pricing = new Pricing();
 
         foreach (var visit in AllVisits()) pricing.PriceFor("DAY", visit);
 
-        Assert.Equal(4128, pricing.Differences.Count); // 2 causes: groups of 10, residents on Wednesdays
+        Assert.Empty(pricing.Differences);
     }
 
     private static IEnumerable<Visit> AllVisits() =>
