@@ -3,11 +3,10 @@ using NedryFence.Hardware;
 namespace NedryFence;
 
 // D. Nedry - do not touch, it works
-public class FenceController
+public class FenceController : IShutDownFences
 {
     private readonly PowerGrid _grid = PowerGrid.Connect();
     private readonly StormProtection _storm = new StormProtection();
-    private readonly ShutdownLog _log = new ShutdownLog();
 
     public void PowerUp(List<Fence> fences)
     {
@@ -33,12 +32,6 @@ public class FenceController
     }
 
     public void ShutDown(string fenceName, string operatorName)
-    {
-        _log.Record(fenceName, operatorName, DateTime.Now);
-        CutPower(fenceName, operatorName);
-    }
-
-    private void CutPower(string fenceName, string operatorName)
     {
         if (operatorName == "whte_rbt.obj")
         {
