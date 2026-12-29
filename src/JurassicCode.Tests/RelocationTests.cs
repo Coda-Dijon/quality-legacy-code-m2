@@ -51,10 +51,11 @@ public class RelocationTests
     }
 
     [Fact]
-    public void Ignores_an_unknown_dinosaur()
+    public void Refuses_an_unknown_dinosaur()
     {
-        _relocation.Move("Nobody", "Ridge", "Valley");
+        var error = Assert.Throws<Exception>(() => _relocation.Move("Nobody", "Ridge", "Valley"));
 
+        Assert.Equal("Nobody is not in Ridge.", error.Message);
         Assert.Equal("Ridge: Ducky | Valley: Rex | Lab:", State());
     }
 

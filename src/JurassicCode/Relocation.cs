@@ -12,7 +12,7 @@ public class Relocation(Database park, Admission admission)
         if (origin is null || destination is not { AccessStatus: true })
             throw new Exception("Zones are closed or do not exist.");
         if (!origin.DinosaurCodes.Contains(dinosaur))
-            return; // known bug, kept during the migration: the caller believes it moved
+            throw new Exception($"{dinosaur} is not in {from}.");
 
         admission.Check(to, dinosaur, Database.Dinosaurs(park)[dinosaur].Species);
         origin.DinosaurCodes.Remove(dinosaur);

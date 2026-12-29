@@ -43,13 +43,13 @@ public class CharacterizationTests
     }
 
     [Fact]
-    public void Moving_an_unknown_dinosaur_succeeds_and_does_nothing()
+    public void Moving_an_unknown_dinosaur_fails_and_does_nothing()
     {
         var park = AnEmptyPark();
         park.AddZone("A", true);
         park.AddZone("B", true);
 
-        park.MoveDinosaur("A", "B", "Nobody");
+        Assert.Throws<Exception>(() => park.MoveDinosaur("A", "B", "Nobody")); // fixed after the migration
 
         Assert.Empty(NamesIn(park, "A"));
         Assert.Empty(NamesIn(park, "B"));
