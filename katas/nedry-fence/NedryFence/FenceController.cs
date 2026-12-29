@@ -6,6 +6,7 @@ namespace NedryFence;
 public class FenceController
 {
     private readonly PowerGrid _grid = PowerGrid.Connect();
+    private readonly StormProtection _storm = new StormProtection();
 
     public void PowerUp(List<Fence> fences)
     {
@@ -26,7 +27,7 @@ public class FenceController
             {
                 Siren.Ring(fences[i].Name);
             }
-            _grid.Apply(fences[i].Name, v);
+            _grid.Apply(fences[i].Name, _storm.Adjust(v, WeatherStation.IsStormy()));
         }
     }
 
