@@ -2,40 +2,40 @@ using System.Collections.Generic;
 using TripServiceKata.Exception;
 using TripServiceKata.Trip;
 using Xunit;
+using static TripServiceKata.Tests.UserBuilder;
 
 namespace TripServiceKata.Tests
 {
     public class TripServiceTest
     {
+        private static readonly User.User NotLoggedIn = null;
+        private static readonly User.User LoggedUser = new User.User();
+        private static readonly User.User AStranger = new User.User();
+        private static readonly Trip.Trip ToPortugal = new Trip.Trip();
+        private static readonly Trip.Trip ToSpringfield = new Trip.Trip();
+
         [Fact]
         public void Fails_when_nobody_is_logged_in()
         {
-            var tripService = new TestableTripService(null);
+            var tripService = new TestableTripService(NotLoggedIn);
 
-            Assert.Throws<UserNotLoggedInException>(() => tripService.GetTripsByUser(new User.User()));
+            Assert.Throws<UserNotLoggedInException>(() => tripService.GetTripsByUser(AUser().Build()));
         }
 
         [Fact]
         public void Returns_no_trip_when_users_are_not_friends()
         {
-            var user = new User.User();
-            user.AddFriend(new User.User());
-            user.AddTrip(new Trip.Trip());
+            var user = AUser().FriendsWith(AStranger).WithTrips(ToPortugal).Build();
 
-            Assert.Empty(new TestableTripService(new User.User()).GetTripsByUser(user));
+            Assert.Empty(new TestableTripService(LoggedUser).GetTripsByUser(user));
         }
 
         [Fact]
         public void Returns_the_trips_of_a_friend()
         {
-            var loggedUser = new User.User();
-            var toPortugal = new Trip.Trip();
-            var user = new User.User();
-            user.AddFriend(new User.User());
-            user.AddFriend(loggedUser);
-            user.AddTrip(toPortugal);
+            var user = AUser().FriendsWith(AStranger, LoggedUser).WithTrips(ToPortugal, ToSpringfield).Build();
 
-            Assert.Equal(new[] { toPortugal }, new TestableTripService(loggedUser).GetTripsByUser(user));
+            Assert.Equal(new[] { ToPortugal, ToSpringfield }, new TestableTripService(LoggedUser).GetTripsByUser(user));
         }
 
         private class TestableTripService : TripService
