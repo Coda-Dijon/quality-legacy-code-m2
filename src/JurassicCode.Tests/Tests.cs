@@ -4,7 +4,7 @@ using Xunit;
 
 namespace JurassicCode.Tests
 {
-    public class ParkServiceTests
+    public partial class ParkServiceTests
     {
         private readonly ParkService _parkService;
 
