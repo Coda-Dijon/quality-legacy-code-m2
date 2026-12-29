@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stratégie · Jurassic Code</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Josefin+Sans:wght@700&family=Quicksand:wght@500;700&display=swap">
+<link rel="stylesheet" href="carnet.css">
+
+</head>
+<body>
+<header><p class="fil">Étape 4 sur 9 · Carnet de reprise</p><h1>Par quel chemin passer ?</h1><p>L'agent questionne, l'équipe répond, puis décide. La décision tient dans une ADR.</p></header>
+<main>
+<h2>Les questions de l'agent</h2>
+<div class="tab"><table><thead><tr><th>Question</th><th>Réponse de l'équipe</th><th>Ce que ça change</th></tr></thead><tbody><tr><td>Peut-on interrompre le service ?</td><td>une coupure à la livraison est acceptable, pas un parc instable pendant des semaines</td><td>chaque pas doit être livrable</td></tr><tr><td>Faut-il conserver les bizarreries ?</td><td>oui pendant la migration, on les corrige après</td><td>reproduire d'abord</td></tr><tr><td>Qui appelle <code>MoveDinosaur</code> ?</td><td>l'API et la console, par <code>ParkService</code></td><td>la façade garde la même signature</td></tr><tr><td>Comment revenir en arrière ?</td><td>en republiant la version précédente</td><td>des petites releases</td></tr></tbody></table></div>
+<h2>Les options</h2>
+<div class="grille"><div class="bloc rouge"><h3>Tout réécrire</h3><p>Rapide à démarrer. Aucune preuve avant la fin, et les règles oubliées se perdent.</p><p><strong>Écartée</strong></p></div><div class="bloc"><h3>Refactorer sur place</h3><p>Peu de code en plus. L'ancien et le nouveau ne sont jamais comparables.</p><p><strong>Gardée</strong> pour sortir de la base statique</p></div><div class="bloc vert"><h3>Strangler et double run</h3><p>Deux versions côte à côte, comparées. Demande deux parcs séparés.</p><p><strong>Retenue</strong> pour le déplacement</p></div></div>
+<h2>ADR 1 : remplacer le déplacement derrière une façade</h2>
+<div class="bloc nuit"><p><strong>Contexte.</strong> <code>MoveDinosaur</code> porte la prochaine demande de la direction, échoue parfois en silence, et partage un état statique.</p><p><strong>Décision.</strong> On coupe à la frontière de Population. <code>ParkService</code> devient la façade, une classe neuve calcule le déplacement, les deux tournent en parallèle dans les tests.</p><p><strong>Conséquences.</strong> Il faut d'abord pouvoir créer deux parcs (étape Mikado). Le bug du dinosaure inconnu est reproduit, puis corrigé dans un commit à part.</p><p><strong>On changera d'avis si</strong> le double run demande de copier plus que l'état des zones.</p></div>
+<nav class="suite"><a href="03-technique.html">← Discovery technique</a><a href="05-mikado.html">Graphe Mikado →</a></nav>
+</main>
+</body>
+</html>

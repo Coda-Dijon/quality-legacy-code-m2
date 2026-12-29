@@ -19,7 +19,7 @@
 <div class="grille"><div class="bloc vert"><h3>On peut s'appuyer sur</h3><ul><li><code>IParkService</code>, une frontière déjà posée</li><li>7 routes seulement, faciles à caractériser</li><li>un client d'API unique, <code>api.ts</code></li></ul></div><div class="bloc rouge"><h3>Il faudra construire</h3><ul><li>un pipeline : le dépôt n'en a pas pour l'application</li><li>un filet : 3 tests, et <code>GetDinosaursInZone</code> perd l'espèce sans qu'aucun ne le voie</li></ul></div></div>
 <h2>Décisions à prendre</h2>
 <ul><li>La base statique est l'adhérence la plus profonde : la traiter <strong>avant</strong> tout double run, qui demande deux parcs</li><li>Retirer Kafka, Polly et axios : sans risque connu, à vérifier par un build <span class="e suppose">supposé</span></li><li>La console sert-elle encore ? <span class="e demander">à demander</span></li></ul>
-<nav class="suite"><a href="02-event-storming.html">← Event Storming</a></nav>
+<nav class="suite"><a href="02-event-storming.html">← Event Storming</a><a href="04-strategie.html">Stratégie →</a></nav>
 </main>
 </body>
 </html>

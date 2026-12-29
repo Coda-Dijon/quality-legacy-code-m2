@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan · Jurassic Code</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&family=Josefin+Sans:wght@700&family=Quicksand:wght@500;700&display=swap">
+<link rel="stylesheet" href="carnet.css">
+
+</head>
+<body>
+<header><p class="fil">Étape 7 sur 9 · Carnet de reprise</p><h1>Déplacer un dinosaure, comme avant</h1><p>Le plan de la première story. Il se relit avant toute ligne de code.</p></header>
+<main>
+<h2>Ce qui ne doit pas changer</h2>
+<ul><li>La signature de <code>IParkService.MoveDinosaur</code>, et les réponses de l'API</li><li>Le succès annoncé pour un dinosaure inconnu : c'est un bug connu, conservé dans cette story</li></ul>
+<h2>Les tâches</h2>
+<div class="tab"><table><thead><tr><th>#</th><th>Tâche</th><th>Fichiers</th><th>C'est fini quand</th></tr></thead><tbody><tr><td>1</td><td>Caractériser le déplacement : normal, zone fermée, zone inconnue, dinosaure inconnu</td><td><code>JurassicCode.Tests</code></td><td>4 tests verts, et chacun a été vu rouge</td></tr><tr><td>2</td><td>Créer <code>Relocation</code>, qui reçoit une <code>Database</code></td><td>nouveau fichier dans <code>JurassicCode</code></td><td>les 4 mêmes cas passent</td></tr><tr><td>3</td><td>Écrire le double run : deux parcs, les mêmes déplacements</td><td><code>JurassicCode.Tests</code></td><td>aucun écart, et assez de déplacements réels</td></tr><tr><td>4</td><td>Basculer : <code>MoveDinosaur</code> délègue à <code>Relocation</code></td><td><code>Class1.cs</code></td><td>toute la suite est verte, l'application a été essayée</td></tr><tr><td>5</td><td>Publier la release</td><td>tag</td><td>le pipeline est vert</td></tr></tbody></table></div>
+<h2>Comment l'agent prouve qu'il a fini</h2>
+<pre><code>dotnet build src/JurassicCode.sln
+dotnet test src/JurassicCode.Tests
+dotnet run --project src/JurrassicCode.Console</code></pre>
+<h2>Interdit pendant cette story</h2>
+<ul><li>Modifier un test existant pour qu'il passe</li><li>Corriger un comportement surprenant : on le note, on ne le touche pas</li><li>Toucher aux données initiales de <code>Init.cs</code></li></ul>
+<h2>Relecture humaine</h2>
+<ul><li>☐ Chaque tâche a une preuve que l'on peut exécuter</li><li>☐ On peut s'arrêter après chacune</li><li>☐ Rien n'est plus large que la story</li></ul>
+<nav class="suite"><a href="06-backlog.html">← Backlog</a></nav>
+</main>
+</body>
+</html>
