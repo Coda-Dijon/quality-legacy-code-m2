@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
 namespace TripServiceKata.User
 {
@@ -11,6 +11,8 @@ namespace TripServiceKata.User
         {
             return friends;
         } 
+
+        public bool IsFriendWith(User other) => friends.Contains(other);
 
         public void AddFriend(User user)
         {
