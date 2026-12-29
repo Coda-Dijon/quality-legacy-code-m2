@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La photo de départ · Jurassic Code</title>
+<link rel="stylesheet" href="carnet.css">
+</head>
+<body>
+<header><p class="fil">Qualimétrie</p><h1>La photo de départ</h1><p>Prise avant tout changement de code. Cinq chiffres, chacun lié à une décision.</p></header>
+<main>
+<h2>Cinq indicateurs, pas un de plus</h2>
+<div class="tab"><table><thead><tr><th>Indicateur</th><th>Valeur</th><th>Outil</th><th>Si ce chiffre change, alors on décide de...</th></tr></thead><tbody>
+<tr><td>Lignes couvertes, projet <code>JurassicCode</code></td><td><strong>89 %</strong> (branches : 78 %)</td><td>coverlet</td><td>rien, tout seul : il ne dit pas si les tests vérifient</td></tr>
+<tr><td>Mutants tués</td><td><strong>43 %</strong></td><td>Stryker</td><td>caractériser la zone avant d'y toucher</td></tr>
+<tr><td>Santé des hotspots</td><td><strong>8,7</strong> (moyenne : 9,5)</td><td>CodeScene</td><td>ralentir sur <code>Class1.cs</code> si elle baisse</td></tr>
+<tr><td>Vulnérabilités npm</td><td><strong>26</strong>, dont 3 critiques</td><td>npm audit</td><td>mettre à jour avant la prochaine release</td></tr>
+<tr><td>Avertissements ESLint</td><td><strong>6</strong></td><td>ESLint</td><td>baisser le plafond de la CI</td></tr>
+</tbody></table></div>
+<p class="note"><strong>89 % couverts, 43 % vérifiés.</strong> Trois tests traversent presque tout le code, mais plus de la moitié des erreurs que Stryker y introduit passent inaperçues.</p>
+<h2>Le quality gate</h2>
+<p>Sur le <strong>nouveau code</strong> seulement. Appliqué à tout le parc, il serait rouge en permanence, donc ignoré.</p>
+<h2>Refaire la mesure</h2>
+<pre><code>cd src
+dotnet test JurassicCode.Tests --collect:"XPlat Code Coverage"
+dotnet stryker
+npm audit --prefix jurassic-ui</code></pre>
+</main>
+</body>
+</html>
