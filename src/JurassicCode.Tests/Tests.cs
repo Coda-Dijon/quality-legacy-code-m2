@@ -4,19 +4,18 @@ using Xunit;
 
 namespace JurassicCode.Tests
 {
-    public partial class ParkServiceTests
+    public class ParkServiceTests
     {
         private readonly ParkService _parkService;
 
         public ParkServiceTests()
         {
-            _parkService = new ParkService();
+            _parkService = new ParkService(new Database());
         }
 
         [Fact]
         public void TestAddAndMoveDinosaursWithZoneToggle()
         {
-            DataAccessLayer.Init(new Database());
             _parkService.AddZone("Test Zone 1", true);
             _parkService.AddZone("Test Zone 2", false);
             
@@ -57,7 +56,6 @@ namespace JurassicCode.Tests
         [Fact]
         public void TestZoneToggleAndDinosaurCount()
         {
-            DataAccessLayer.Init(new Database());
             _parkService.AddZone("Test Zone 1", true);
             _parkService.AddZone("Test Zone 2", false);
 
@@ -79,7 +77,6 @@ namespace JurassicCode.Tests
         [Fact]
         public void TestComplexDinosaurMovements()
         {
-            DataAccessLayer.Init(new Database());
             _parkService.AddZone("Test Zone 1", true);
             _parkService.AddZone("Test Zone 2", false);
 

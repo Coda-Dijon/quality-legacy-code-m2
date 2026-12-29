@@ -4,14 +4,9 @@ using Xunit;
 namespace JurassicCode.Tests;
 
 // What the code does today, surprises included: not what it should do.
-// Same class as the existing tests: xunit never runs them at the same time, and they all share one static database.
-public partial class ParkServiceTests
+public class CharacterizationTests
 {
-    private ParkService AnEmptyPark()
-    {
-        DataAccessLayer.Init(new Database());
-        return _parkService;
-    }
+    private static ParkService AnEmptyPark() => new(new Database());
 
     private static Dinosaur ADinosaur(string name, string species = "Stegosaurus") => new() { Name = name, Species = species };
 
@@ -130,8 +125,8 @@ public partial class ParkServiceTests
     [InlineData("Stegosaurus", "Allosaurus", true)]
     public void Coexistence_depends_on_the_exact_name_of_the_species(string one, string other, bool expected)
     {
-        Assert.Equal(expected, _parkService.CanSpeciesCoexist(one, other));
-        Assert.Equal(expected, _parkService.CanSpeciesCoexist(other, one));
+        Assert.Equal(expected, AnEmptyPark().CanSpeciesCoexist(one, other));
+        Assert.Equal(expected, AnEmptyPark().CanSpeciesCoexist(other, one));
     }
 
     [Fact]
