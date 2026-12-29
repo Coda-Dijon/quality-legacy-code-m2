@@ -8,7 +8,7 @@ public partial class ParkService
         AddZone("Western Ridge", true);
         AddZone("Eastern Ridge", true);
 
-        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        Restore("Ismaloya Mountains", new Dinosaur
         {
             Name = "Rexy",
             Species = "T-Rex",
@@ -16,7 +16,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        Restore("Ismaloya Mountains", new Dinosaur
         {
             Name = "Bucky",
             Species = "Triceratops",
@@ -24,7 +24,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        Restore("Ismaloya Mountains", new Dinosaur
         {
             Name = "Echo",
             Species = "Velociraptor",
@@ -32,7 +32,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        Restore("Ismaloya Mountains", new Dinosaur
         {
             Name = "Brachio",
             Species = "Brachiosaurus",
@@ -40,7 +40,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        Restore("Ismaloya Mountains", new Dinosaur
         {
             Name = "Dilo",
             Species = "Dilophosaurus",
@@ -48,7 +48,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        Restore("Ismaloya Mountains", new Dinosaur
         {
             Name = "Para",
             Species = "Parasaurolophus",
@@ -56,7 +56,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        Restore("Ismaloya Mountains", new Dinosaur
         {
             Name = "Galli",
             Species = "Gallimimus",
@@ -64,7 +64,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        Restore("Ismaloya Mountains", new Dinosaur
         {
             Name = "Ptera",
             Species = "Pteranodon",
@@ -72,7 +72,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        Restore("Ismaloya Mountains", new Dinosaur
         {
             Name = "Compys",
             Species = "Compsognathus",
@@ -80,7 +80,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        Restore("Ismaloya Mountains", new Dinosaur
         {
             Name = "Bary",
             Species = "Baryonyx",
@@ -88,7 +88,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Ismaloya Mountains", new Dinosaur
+        Restore("Ismaloya Mountains", new Dinosaur
         {
             Name = "Stego",
             Species = "Stegosaurus",
@@ -97,7 +97,7 @@ public partial class ParkService
             LastFed = DateTime.Now
         });
 
-        AddDinosaurToZone("Western Ridge", new Dinosaur
+        Restore("Western Ridge", new Dinosaur
         {
             Name = "Blue",
             Species = "Velociraptor",
@@ -105,7 +105,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Western Ridge", new Dinosaur
+        Restore("Western Ridge", new Dinosaur
         {
             Name = "Charlie",
             Species = "Velociraptor",
@@ -113,7 +113,7 @@ public partial class ParkService
             IsSick = true,
             LastFed = DateTime.Now.AddDays(-1)
         });
-        AddDinosaurToZone("Western Ridge", new Dinosaur
+        Restore("Western Ridge", new Dinosaur
         {
             Name = "Anky",
             Species = "Ankylosaurus",
@@ -121,7 +121,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Western Ridge", new Dinosaur
+        Restore("Western Ridge", new Dinosaur
         {
             Name = "Spino",
             Species = "Spinosaurus",
@@ -129,7 +129,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Western Ridge", new Dinosaur
+        Restore("Western Ridge", new Dinosaur
         {
             Name = "Cory",
             Species = "Corythosaurus",
@@ -137,7 +137,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Western Ridge", new Dinosaur
+        Restore("Western Ridge", new Dinosaur
         {
             Name = "Carno",
             Species = "Carnotaurus",
@@ -145,7 +145,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Western Ridge", new Dinosaur
+        Restore("Western Ridge", new Dinosaur
         {
             Name = "Iggy",
             Species = "Iguanodon",
@@ -153,7 +153,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Western Ridge", new Dinosaur
+        Restore("Western Ridge", new Dinosaur
         {
             Name = "Mamenchi",
             Species = "Mamenchisaurus",
@@ -161,7 +161,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Western Ridge", new Dinosaur
+        Restore("Western Ridge", new Dinosaur
         {
             Name = "Mosa",
             Species = "Mosasaurus",
@@ -169,7 +169,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Western Ridge", new Dinosaur
+        Restore("Western Ridge", new Dinosaur
         {
             Name = "Edmonto",
             Species = "Edmontosaurus",
@@ -177,7 +177,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Western Ridge", new Dinosaur
+        Restore("Western Ridge", new Dinosaur
         {
             Name = "Troody",
             Species = "Troodon",
@@ -186,7 +186,7 @@ public partial class ParkService
             LastFed = DateTime.Now
         });
 
-        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        Restore("Eastern Ridge", new Dinosaur
         {
             Name = "Ducky",
             Species = "Triceratops",
@@ -194,7 +194,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        Restore("Eastern Ridge", new Dinosaur
         {
             Name = "Apatos",
             Species = "Apatosaurus",
@@ -202,7 +202,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        Restore("Eastern Ridge", new Dinosaur
         {
             Name = "Allo",
             Species = "Allosaurus",
@@ -210,7 +210,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        Restore("Eastern Ridge", new Dinosaur
         {
             Name = "Diplo",
             Species = "Diplodocus",
@@ -218,7 +218,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        Restore("Eastern Ridge", new Dinosaur
         {
             Name = "Pachy",
             Species = "Pachycephalosaurus",
@@ -226,7 +226,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        Restore("Eastern Ridge", new Dinosaur
         {
             Name = "Styra",
             Species = "Styracosaurus",
@@ -234,7 +234,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        Restore("Eastern Ridge", new Dinosaur
         {
             Name = "Tylo",
             Species = "Tylosaurus",
@@ -242,7 +242,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        Restore("Eastern Ridge", new Dinosaur
         {
             Name = "Cerato",
             Species = "Ceratosaurus",
@@ -250,7 +250,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        Restore("Eastern Ridge", new Dinosaur
         {
             Name = "Hadro",
             Species = "Hadrosaurus",
@@ -258,7 +258,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        Restore("Eastern Ridge", new Dinosaur
         {
             Name = "Megalo",
             Species = "Megalosaurus",
@@ -266,7 +266,7 @@ public partial class ParkService
             IsSick = false,
             LastFed = DateTime.Now
         });
-        AddDinosaurToZone("Eastern Ridge", new Dinosaur
+        Restore("Eastern Ridge", new Dinosaur
         {
             Name = "Ornitho",
             Species = "Ornithomimus",

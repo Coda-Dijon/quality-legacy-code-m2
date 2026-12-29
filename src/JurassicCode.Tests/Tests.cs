@@ -21,7 +21,9 @@ namespace JurassicCode.Tests
             
             // Add dinosaurs to zones and test moving them around
             _parkService.AddDinosaurToZone("Test Zone 1", new Dinosaur { Name = "TestDino1", Species = "T-Rex", IsCarnivorous = true });
-            _parkService.AddDinosaurToZone("Test Zone 1", new Dinosaur { Name = "TestDino2", Species = "Velociraptor", IsCarnivorous = true });
+            // The rule asked by the park management: nobody joins a T-Rex
+            Action joinTheTRex = () => _parkService.AddDinosaurToZone("Test Zone 1", new Dinosaur { Name = "TestDino2", Species = "Velociraptor", IsCarnivorous = true });
+            joinTheTRex.Should().Throw<Exception>().WithMessage("TestDino2 (Velociraptor) cannot live with the occupants of Test Zone 1.");
 
             // Test moving a dinosaur to a closed zone (should fail)
             Action moveToClosedZone = () => _parkService.MoveDinosaur("Test Zone 1", "Test Zone 3", "TestDino1");

@@ -20,6 +20,7 @@ public partial class ParkService : IParkService
 {
     private readonly Database? _own;
     private Database Db => _own ?? DataAccessLayer._db;
+    private Admission Admission => new(Db, new Cohabitation());
 
     public ParkService()
     {
@@ -44,6 +45,13 @@ public partial class ParkService : IParkService
     }
     
     public void AddDinosaurToZone(string zoneName, Dinosaur dinosaur)
+    {
+        Admission.Check(zoneName, dinosaur.Name, dinosaur.Species);
+        Restore(zoneName, dinosaur);
+    }
+
+    // For dinosaurs that were there before the rule: no cohabitation check
+    public void Restore(string zoneName, Dinosaur dinosaur)
     {
         bool zoneFound = false;
         for (int i = 0; i < Db.Zones.Count; i++)
@@ -73,6 +81,9 @@ public partial class ParkService : IParkService
 
     public void MoveDinosaur(string fromZoneName, string toZoneName, string dinosaurName)
     {
+        if (fromZoneName != null && Db.Zones.TryGetValue(fromZoneName, out var origin) && origin.DinosaurCodes.Contains(dinosaurName))
+            Admission.Check(toZoneName, dinosaurName, Database.Dinosaurs(Db)[dinosaurName].Species);
+
         Entities.ZoneEntity fromZone = null;
         Entities.ZoneEntity toZone = null;
 
