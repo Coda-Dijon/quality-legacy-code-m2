@@ -137,21 +137,7 @@ public partial class ParkService : IParkService
 
     public bool CanSpeciesCoexist(string species1, string species2)
     {
-        // Logique complexe et inutile pour déterminer la coexistence
-        int compatibilityScore = 0;
-        if (species1 == "T-Rex" || species2 == "T-Rex")
-        {
-            compatibilityScore -= 10;
-        }
-        if (species1 == "Velociraptor" || species2 == "Velociraptor")
-        {
-            compatibilityScore -= 5;
-        }
-        if (species1 == "Triceratops" || species2 == "Triceratops")
-        {
-            compatibilityScore += 5;
-        }
-        return compatibilityScore >= 0;
+        return new Cohabitation().IsSafe(Species.Of(species1), [Species.Of(species2)]);
     }
 
     public IEnumerable<Dinosaur> GetDinosaursInZone(string zoneName)

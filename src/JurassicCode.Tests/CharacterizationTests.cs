@@ -118,12 +118,12 @@ public class CharacterizationTests
 
     [Theory]
     [InlineData("T-Rex", "Triceratops", false)]
-    [InlineData("Tyrannosaurus Rex", "Triceratops", true)] // same animal, other answer
-    [InlineData("Velociraptor", "Velociraptor", false)]
+    [InlineData("Tyrannosaurus Rex", "Triceratops", false)] // fixed: same animal, same answer
+    [InlineData("Velociraptor", "Velociraptor", true)] // fixed: they live in packs
     [InlineData("Velociraptor", "Triceratops", true)]
     [InlineData("Velociraptor", "Stegosaurus", false)]
     [InlineData("Stegosaurus", "Allosaurus", true)]
-    public void Coexistence_depends_on_the_exact_name_of_the_species(string one, string other, bool expected)
+    public void Coexistence_follows_the_rule_of_the_park(string one, string other, bool expected)
     {
         Assert.Equal(expected, AnEmptyPark().CanSpeciesCoexist(one, other));
         Assert.Equal(expected, AnEmptyPark().CanSpeciesCoexist(other, one));
