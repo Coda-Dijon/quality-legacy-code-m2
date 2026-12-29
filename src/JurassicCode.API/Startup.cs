@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using System;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -20,7 +21,11 @@ namespace JurassicCode.API
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddSingleton<ParkService>()
+            services.AddSingleton<IParkService>(provider =>
+                {
+                    var logger = provider.GetRequiredService<ILogger<TracedParkService>>();
+                    return new TracedParkService(new ParkService(), move => logger.LogInformation("{Move}", move));
+                })
                 .AddCors(options =>
             {
                 options.AddPolicy("AllowReactApp",

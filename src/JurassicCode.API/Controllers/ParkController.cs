@@ -8,7 +8,7 @@ namespace JurassicCode.API.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-public class ParkController(ParkService parkService) : ControllerBase
+public class ParkController(IParkService parkService) : ControllerBase
 {
     private readonly IParkService _parkService = parkService;
 
