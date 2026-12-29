@@ -4,15 +4,14 @@ namespace TicketOffice.Tests;
 
 public class DoubleRunTest
 {
-    [Fact]
-    public void Day_tickets_cost_the_same_with_both_versions()
-    {
-        var pricing = new Pricing();
-
-        foreach (var visit in AllVisits()) pricing.PriceFor("DAY", visit);
-
-        Assert.Empty(pricing.Differences);
-    }
+[Fact]
+public void Day_tickets_cost_the_same_with_both_versions()
+{
+    foreach (var visit in AllVisits())
+        Assert.Equal(
+            new LegacyPricing().Calc("DAY", visit.Age, visit.GroupSize, visit.Resident, visit.Day),
+            new Pricing().PriceFor("DAY", visit));
+}
 
     private static IEnumerable<Visit> AllVisits() =>
         from age in Enumerable.Range(0, 100)
