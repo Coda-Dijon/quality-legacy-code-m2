@@ -1,0 +1,7 @@
+﻿[
+  {
+    Name: Cera,
+    IsCarnivorous: true,
+    IsSick: false
+  }
+]

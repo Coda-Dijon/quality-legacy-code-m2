@@ -4,7 +4,7 @@ using Xunit;
 namespace JurassicCode.Tests;
 
 // What the code does today, surprises included: not what it should do.
-public class CharacterizationTests
+public partial class CharacterizationTests
 {
     private static ParkService AnEmptyPark() => new(new Database());
 
