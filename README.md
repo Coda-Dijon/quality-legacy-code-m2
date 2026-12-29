@@ -1,5 +1,7 @@
 # Qualité logicielle et refactoring de code legacy
 
+[![Première slide du cours : Qualité logicielle et refactoring de code legacy, apprivoiser les dinosaures](docs/cover.webp)](https://coda-dijon.github.io/quality-legacy-code-m2/)
+
 [![Santé des hotspots](https://codescene.io/projects/89864/status-badges/hotspot-code-health)](https://codescene.io/projects/89864)
 [![Santé moyenne du code](https://codescene.io/projects/89864/status-badges/average-code-health)](https://codescene.io/projects/89864)
 [![Connaissance du système](https://codescene.io/projects/89864/status-badges/system-mastery)](https://codescene.io/projects/89864)
