@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le registre des surprises · Jurassic Code</title>
+<link rel="stylesheet" href="carnet.css">
+</head>
+<body>
+<header><p class="fil">Caractérisation</p><h1>Le registre des surprises</h1><p>Chaque ligne a un test, et une décision. Les réponses de la direction sont celles du cours : les tiennes peuvent différer.</p></header>
+<main>
+<h2>Ce que le code fait vraiment</h2><div class="tab"><table><thead><tr><th>Comportement observé</th><th>Test</th><th>Décision</th></tr></thead><tbody>
+<tr><td><code>GetDinosaursInZone</code> perd l'espèce, le régime et la santé</td><td><code>A_zone_only_remembers_the_names...</code></td><td><strong>corriger</strong>, plus tard : le front a contourné le problème</td></tr>
+<tr><td>Déplacer un inconnu réussit, sans rien faire</td><td><code>Moving_an_unknown_dinosaur...</code></td><td><strong>corriger</strong>, après la bascule</td></tr>
+<tr><td>On peut quitter une zone fermée</td><td><code>A_dinosaur_can_leave...</code></td><td><strong>conserver</strong> : c'est une évacuation</td></tr>
+<tr><td>« T-Rex » et « Tyrannosaurus Rex » ne répondent pas pareil</td><td><code>Coexistence_depends_on...</code></td><td><strong>corriger</strong> avec un nom officiel</td></tr>
+<tr><td>Deux vélociraptors sont incompatibles</td><td><code>Coexistence_depends_on...</code></td><td><strong>corriger</strong> : ils vivent en meute</td></tr>
+<tr><td>Ouvrir une zone inconnue est ignoré en silence</td><td><code>Toggling_an_unknown_zone...</code></td><td><strong>conserver</strong> pour l'instant, hors de la zone</td></tr>
+<tr><td>Une zone inconnue n'échoue qu'à la lecture</td><td><code>An_unknown_zone_only_fails...</code></td><td><strong>conserver</strong> : effet du <code>yield return</code></td></tr>
+<tr><td>Le parc ouvre avec une cohabitation interdite</td><td><code>The_park_opens_with...</code></td><td><strong>à demander</strong> avant d'appliquer la règle <span class="e demander">à demander</span></td></tr>
+</tbody></table></div>
+<h2>L'enquête : qui a fait disparaître l'espèce ?</h2>
+<p>Un hotfix de Dennis Nedry, le vendredi 12 juin au soir : <em>« hotfix prod crash KeyNotFoundException, will clean later »</em>. Il a fait taire le symptôme. Les tests sont restés verts, aucun ne vérifiait l'espèce.</p>
+<pre><code>git log -S "CodeName = code" --oneline -- src/JurassicCode</code></pre>
+</main>
+</body>
+</html>
