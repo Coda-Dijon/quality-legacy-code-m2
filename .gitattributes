@@ -1,0 +1,2 @@
+# Verify compare à la ligne près : même fin de ligne sur toutes les machines
+*.verified.txt text eol=lf
