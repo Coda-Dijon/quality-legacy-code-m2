@@ -7,17 +7,22 @@
  {
   "nom": "Branches couvertes",
   "depart": "78 %",
-  "actuel": "91 %"
+  "actuel": "93 %"
  },
  {
   "nom": "Mutants tués",
   "depart": "43 %",
-  "actuel": "56 %"
+  "actuel": "97 %"
+ },
+ {
+  "nom": "Mutants tués, sans les données de départ",
+  "depart": "57 %",
+  "actuel": "91 %"
  },
  {
   "nom": "Tests du parc",
   "depart": "3",
-  "actuel": "47"
+  "actuel": "49"
  },
  {
   "nom": "Avertissements ESLint",

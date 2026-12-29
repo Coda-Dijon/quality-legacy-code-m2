@@ -18,6 +18,9 @@ GITHUB_REPOSITORY=organisation/depot GITHUB_TOKEN=$(gh auth token) node collect.
 - `sondage.json` : `[{ "date": "2027-01-04", "answers": [1, 2, 1, 2] }]`, sans aucun nom
 - `code.json` se met à jour à la main, à partir de Stryker, coverlet et ESLint
 
+## Un chiffre à ne pas croire trop vite
+97 % des mutants sont tués, mais une grande part vient d'un seul test d'approbation : il fige les données de `Init.cs`. Sans ce fichier, le score est de 91 %. C'est ce second chiffre qui parle des règles du parc.
+
 ## Trois constats, trois leviers
 À partir des données fictives de l'exemple.
 
