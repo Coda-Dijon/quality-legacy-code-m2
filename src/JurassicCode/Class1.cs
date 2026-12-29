@@ -1,4 +1,4 @@
-﻿using JurassicCode.Db2;
+using JurassicCode.Db2;
 
 namespace JurassicCode;
 
@@ -18,6 +18,8 @@ public interface IParkService
 
 public partial class ParkService : IParkService
 {
+    private Database Db => DataAccessLayer._db;
+
     public ParkService()
     {
         DataAccessLayer.Init();
@@ -26,7 +28,7 @@ public partial class ParkService : IParkService
 
     public void AddZone(string name, bool isOpen)
     {
-        foreach (var zone in DataAccessLayer._db.Zones)
+        foreach (var zone in Db.Zones)
         { if (name != null)
             {
                 if (zone.Value.ZoneCode != null)
@@ -41,9 +43,9 @@ public partial class ParkService : IParkService
     public void AddDinosaurToZone(string zoneName, Dinosaur dinosaur)
     {
         bool zoneFound = false;
-        for (int i = 0; i < DataAccessLayer._db.Zones.Count; i++)
+        for (int i = 0; i < Db.Zones.Count; i++)
         {
-            if (DataAccessLayer._db.Zones.ElementAt(i).Value.ZoneCode == zoneName && DataAccessLayer._db.Zones.ElementAt(i).Value.AccessStatus == true)
+            if (Db.Zones.ElementAt(i).Value.ZoneCode == zoneName && Db.Zones.ElementAt(i).Value.AccessStatus == true)
             {
                 var dinosaurEntity = new Entities.DinosaurEntity
                 {
@@ -71,15 +73,15 @@ public partial class ParkService : IParkService
         Entities.ZoneEntity fromZone = null;
         Entities.ZoneEntity toZone = null;
 
-        for (int i = 0; i < DataAccessLayer._db.Zones.Count; i++)
+        for (int i = 0; i < Db.Zones.Count; i++)
         {
-            if (DataAccessLayer._db.Zones.ElementAt(i).Key == fromZoneName)
+            if (Db.Zones.ElementAt(i).Key == fromZoneName)
             {
-                fromZone = DataAccessLayer._db.Zones.ElementAt(i).Value;
+                fromZone = Db.Zones.ElementAt(i).Value;
             }
-            if (DataAccessLayer._db.Zones.ElementAt(i).Key == toZoneName && DataAccessLayer._db.Zones.ElementAt(i).Value.AccessStatus == true)
+            if (Db.Zones.ElementAt(i).Key == toZoneName && Db.Zones.ElementAt(i).Value.AccessStatus == true)
             {
-                toZone = DataAccessLayer._db.Zones.ElementAt(i).Value;
+                toZone = Db.Zones.ElementAt(i).Value;
             }
         }
 
@@ -109,11 +111,11 @@ public partial class ParkService : IParkService
 
     public void ToggleZone(string zoneName)
     {
-        for (int i = 0; i < DataAccessLayer._db.Zones.Count; i++)
+        for (int i = 0; i < Db.Zones.Count; i++)
         {
-            if (DataAccessLayer._db.Zones.ElementAt(i).Value.ZoneCode == zoneName)
+            if (Db.Zones.ElementAt(i).Value.ZoneCode == zoneName)
             {
-                DataAccessLayer._db.Zones.ElementAt(i).Value.AccessStatus = !DataAccessLayer._db.Zones.ElementAt(i).Value.AccessStatus;
+                Db.Zones.ElementAt(i).Value.AccessStatus = !Db.Zones.ElementAt(i).Value.AccessStatus;
                 break;
             }
         }
@@ -140,7 +142,7 @@ public partial class ParkService : IParkService
 
     public IEnumerable<Dinosaur> GetDinosaursInZone(string zoneName)
     {
-        foreach (var zone in DataAccessLayer._db.Zones)
+        foreach (var zone in Db.Zones)
         {
             if (zone.Value.ZoneCode == zoneName)
             {
@@ -165,7 +167,7 @@ public partial class ParkService : IParkService
     
     public IEnumerable<Zone> GetAllZones()
     {
-        foreach (var zoneEntry in DataAccessLayer._db.Zones)
+        foreach (var zoneEntry in Db.Zones)
         {
             var zone = new Zone 
             { 
