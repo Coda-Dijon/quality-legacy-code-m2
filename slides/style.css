@@ -154,3 +154,9 @@
 
 /* Un tableau de neuf lignes sur une slide */
 .tableau-dense td, .tableau-dense th { padding: 0.24rem 0.6rem !important; font-size: 0.92rem; }
+
+/* Les deux pages de ressources, à la fin du cours */
+.slidev-layout.ressources h1 { margin-bottom: 0.9rem; }
+.slidev-layout.ressources .bloc { padding: 0.6rem 1rem; }
+.slidev-layout.ressources .bloc h3 { font-size: 1.1rem; margin-bottom: 0.2rem; }
+.slidev-layout.ressources .bloc li { font-size: 0.92rem; line-height: 1.55; }

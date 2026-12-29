@@ -58,6 +58,32 @@ dotnet test JurassicCode.Tests
 | [`remediation`](remediation/README.md) | reprendre la main avec un agent : neuf étapes, un prompt et un rendu HTML par étape |
 | [`slides`](slides/README.md) | le support de cours |
 
+## Les corrections
+Une branche par kata, et une par étape du parc. Essaie d'abord, compare ensuite : ce sont des solutions possibles, pas les seules.
+
+| Branche | Ce qu'elle contient |
+|---|---|
+| `correction/kata-1` | K1 : seams, tests, Test Data Builder, puis des dépendances explicites |
+| `correction/kata-2` | K2 : Sprout Class, Wrap Method, puis Wrap Class |
+| `correction/kata-3` | K3 : façade, double run, bascule, puis correction du bug |
+| `correction/module-2` | le pipeline : tests, release à chaque tag, lint, messages de commit |
+| `correction/module-3` | la qualimétrie : couverture, SonarCloud, photo de départ |
+| `correction/module-4` | la discovery : produit, Event Storming, technique |
+| `correction/module-5` | la zone à traiter, sur une page |
+| `correction/module-6` | les tests de caractérisation et le registre des surprises |
+| `correction/module-7` | le graphe Mikado, puis un parc par test |
+| `correction/module-8` | la règle de cohabitation et la trace des déplacements |
+| `correction/module-9` | le nouveau déplacement, prouvé par un double run, puis la bascule |
+| `correction/module-10` | le dashboard DORA et SPACE, avec des données fictives |
+
+Les katas partent de `main`. Les étapes du parc s'enchaînent : chacune part de la précédente. Les modules 1 et 11 n'ont pas de code à corriger.
+
+```bash
+git log --reverse --oneline main..origin/correction/kata-1                 # les étapes d'un kata
+git diff origin/correction/module-7 origin/correction/module-8             # une seule étape du parc
+git switch -c rattrapage origin/correction/module-7                        # repartir de là
+```
+
 ## L'historique Git est fictif
 Les commits du parc, de janvier à décembre 2026, ont été **fabriqués pour le cours**. Leurs auteurs sont des personnages de *Jurassic Park* et *Jurassic World*, avec des adresses en `@ingen.example`. Les dates, les messages et les intentions sont inventés, mais le code évolue réellement d'un commit à l'autre.
 

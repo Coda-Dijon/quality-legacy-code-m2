@@ -88,18 +88,65 @@ routeAlias: checklist
 <div class="pancarte mt-6">Choisis-en une. Dis-la à ton voisin</div>
 
 ---
+routeAlias: ressources
+class: ressources
+---
 
-# Pour aller plus loin
+# Ressources : les livres
 
-<Vignette image="bienvenue.webp" />
+<Livres />
 
-- Michael Feathers, *Working Effectively with Legacy Code*
-- Adam Tornhill, *Your Code as a Crime Scene*
-- Nicole Forsgren, Jez Humble, Gene Kim, *Accelerate*
-- Eric Evans, *Domain-Driven Design*
+<!--
+Chaque couverture est cliquable.
+Un seul pour commencer : Feathers. Pour s'en servir dès demain : Carlo.
+-->
+
+---
+class: ressources
+---
+
+# Ressources : en ligne
+
+<div class="grid grid-cols-2 gap-4">
+<div class="bloc">
+
+### Lire et regarder
+
+- Nicolas Carlo, [Understand Legacy Code](https://understandlegacycode.com/)
+- Martin Fowler, [Strangler Fig](https://martinfowler.com/bliki/StranglerFigApplication.html)
+- Sandro Mancuso, [Testing and Refactoring Legacy Code](https://youtu.be/LSqbXorkyfQ) (vidéo)
+- Benjamin Lacroix et Jordan Nourry, [Notre IA et nous contre le legacy](https://youtu.be/dE_y8bVsNLc) (vidéo)
+
+</div>
+<div class="bloc nuit">
+
+### S'entraîner
+
+- [Trip Service Kata](https://github.com/sandromancuso/trip-service-kata/), Sandro Mancuso
+- [Gilded Rose](https://github.com/emilybache/GildedRose-Refactoring-Kata), idéal pour l'Approval Testing
+- [Jurassic Code](https://github.com/ythirion/jurassic-code), l'atelier d'origine
+- [Samman Coaching](https://sammancoaching.org/), Emily Bache
+
+</div>
+<div class="bloc nuit">
+
+### S'outiller
+
+- [Verify](https://github.com/VerifyTests/Verify) et [ApprovalTests](https://approvaltests.com/)
+- [CodeScene](https://codescene.io/projects/89864), le projet du parc
+- [C4 model](https://c4model.com), Simon Brown
+- [EventStorming](https://www.eventstorming.com/), Alberto Brandolini
+
+</div>
+<div class="bloc">
+
+### Mesurer
+
+- [Les métriques DORA](https://dora.dev/guides/dora-metrics/)
 - Forsgren et al., [The SPACE of Developer Productivity](https://queue.acm.org/detail.cfm?id=3454124)
-- Sandro Mancuso, [Trip Service Kata](https://github.com/sandromancuso/trip-service-kata/)
-- Benjamin Lacroix et Jordan Nourry, [Notre IA et nous contre le legacy](https://youtu.be/dE_y8bVsNLc)
+
+</div>
+</div>
 
 ---
 layout: cover

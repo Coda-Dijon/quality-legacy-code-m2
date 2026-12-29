@@ -124,6 +124,102 @@ Assert.False(cera.IsSick);
 Ce test **décrit un bug**. Il reste vert jusqu'au jour où l'on décide de corriger.
 
 ---
+clicks: 3
+---
+
+# L'Approval Testing
+
+<Approval :clic="$clicks" class="w-full max-h-[21rem]" />
+
+<!--
+Le même principe que la recette, mais c'est l'outil qui recopie la réponse, en entier.
+Valider, ce n'est pas dire que le comportement est juste. C'est dire : voilà ce que le code fait aujourd'hui.
+Aussi appelé Golden Master, ou snapshot testing côté front.
+-->
+
+---
+class: code-long
+---
+
+# Tout le parc, en une assertion
+
+```csharp
+// Une ligne pour vérifier, zéro valeur attendue à écrire
+[Fact]
+public Task The_whole_park_on_opening_day()
+{
+    DataAccessLayer.Init(new Database());
+
+    return Verify(new ParkService().GetAllZones());
+}
+```
+
+<div class="grid grid-cols-2 gap-6 mt-4">
+<div class="bloc rouge">
+
+### Premier run : rouge
+
+`Verify` écrit la réponse, **253 lignes**, dans un fichier `.received.txt`
+
+</div>
+<div v-click class="bloc">
+
+### Tu la relis, puis tu valides
+
+Renomme `.received` en `.verified`, et commite-le. Une surprise ? Au **registre**
+
+</div>
+</div>
+
+<div v-click class="pancarte mt-3">Valider sans lire, c'est approuver les bugs sans le savoir</div>
+
+<!--
+Verify exige une version plus récente de xunit que celle du parc :
+dotnet add package xunit --version 2.9.3
+dotnet add package Verify.Xunit
+Les fichiers .received sont déjà ignorés par Git.
+Écrire ce test dans la classe existante tant que la base est statique.
+-->
+
+---
+layout: avant-apres
+---
+
+# Validé, et pourtant il rougit encore
+
+::avant::
+
+```csharp
+return Verify(park.GetAllZones());
+```
+
+```text
+Name: Ornitho,
+LastFed: DateTime_33   // validé
+LastFed: DateTime_32   // run suivant
+```
+
+::apres::
+
+```csharp
+return Verify(park.GetAllZones())
+    .ScrubMember("LastFed");
+```
+
+```text
+Name: Ornitho,
+LastFed: {Scrubbed}
+```
+
+::note::
+
+Le parc s'ouvre avec des `DateTime.Now`. **Masque** ce qui change à chaque run : dates, identifiants, hasard. Et **seulement** ça : ce qui est masqué n'est plus testé.
+
+<!--
+Verify remplace déjà chaque date par un numéro, un par date différente. Deux dinosaures créés au même instant partagent leur numéro, et tout se décale d'un run à l'autre.
+-->
+
+---
 layout: correction
 ---
 
@@ -232,4 +328,39 @@ Plus d'exception... et plus d'espèce, plus de régime, plus d'état de santé.
 
 <!--
 Ici, « après » est la version de Nedry : la panne disparaît, les données aussi.
+-->
+
+---
+
+# Et si ce test avait existé ce soir-là ?
+
+```csharp
+return Verify(park.GetDinosaursInZone("Paddock 9"));
+```
+
+<div v-click>
+
+```diff
+   {
+     Name: Cera,
+-    Species: Triceratops,
+-    IsCarnivorous: false,
+-    IsSick: true
++    IsCarnivorous: true,
++    IsSick: false
+   }
+```
+
+</div>
+
+<div v-click class="mt-4 text-lg">
+
+Personne n'avait pensé à vérifier l'espèce. L'Approval Testing vérifie **tout**, même ce à quoi on n'a pas pensé.
+
+</div>
+
+<div v-click class="pancarte mt-4">Voulu, ou pas voulu ? Le diff pose la question avant la prod</div>
+
+<!--
+Sortie réelle : test validé sur la version d'avant le hotfix, puis relancé après.
 -->
