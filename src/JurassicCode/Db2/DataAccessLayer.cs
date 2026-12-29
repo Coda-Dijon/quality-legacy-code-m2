@@ -9,9 +9,9 @@ public static class DataAccessLayer
     
     public static void Init() => _db = new Database();
     
-    public static void SaveZone(Zone zone)
+    public static void SaveZone(Database db, Zone zone)
     {
-        _db.Zones[zone.Name] = new Entities.ZoneEntity
+        db.Zones[zone.Name] = new Entities.ZoneEntity
         {
             ZoneCode = zone.Name, 
             AccessStatus = zone.IsOpen,
@@ -19,33 +19,33 @@ public static class DataAccessLayer
         };
     }
 
-    public static Entities.ZoneEntity GetZone(string zoneCode)
+    public static Entities.ZoneEntity GetZone(Database db, string zoneCode)
     {
-        _db.Zones.TryGetValue(zoneCode, out var zone);
+        db.Zones.TryGetValue(zoneCode, out var zone);
         return zone;
     }
 
-    public static void SaveDinosaur(string zoneCode, Entities.DinosaurEntity dinosaur)
+    public static void SaveDinosaur(Database db, string zoneCode, Entities.DinosaurEntity dinosaur)
     {
-        if (_db.Zones.TryGetValue(zoneCode, out var zone))
+        if (db.Zones.TryGetValue(zoneCode, out var zone))
         {
-            Database.Dinosaurs(_db).Add(dinosaur.CodeName, dinosaur);
+            Database.Dinosaurs(db).Add(dinosaur.CodeName, dinosaur);
             zone.DinosaurCodes.Add(dinosaur.CodeName);
         }
     }
 
-    public static List<Entities.DinosaurEntity> GetDinosaurs(string zoneCode)
+    public static List<Entities.DinosaurEntity> GetDinosaurs(Database db, string zoneCode)
     {
-        if (_db.Zones.TryGetValue(zoneCode, out var zone))
+        if (db.Zones.TryGetValue(zoneCode, out var zone))
         {
             return zone.DinosaurCodes.Select(code => new Entities.DinosaurEntity { CodeName = code }).ToList();
         }
         return new List<Entities.DinosaurEntity>();
     }
     
-    public static Entities.DinosaurEntity GetDinosaurByName(string dinoCode)
+    public static Entities.DinosaurEntity GetDinosaurByName(Database db, string dinoCode)
     {
-        Database.Dinosaurs(_db).TryGetValue(dinoCode, out var dino);
+        Database.Dinosaurs(db).TryGetValue(dinoCode, out var dino);
         return dino;
     }
 }

@@ -37,7 +37,7 @@ public partial class ParkService : IParkService
                 }
             }
         } 
-        DataAccessLayer.SaveZone(new Zone { Name = name, IsOpen = isOpen });
+        DataAccessLayer.SaveZone(Db, new Zone { Name = name, IsOpen = isOpen });
     }
     
     public void AddDinosaurToZone(string zoneName, Dinosaur dinosaur)
@@ -55,7 +55,7 @@ public partial class ParkService : IParkService
                     HealthStatus = dinosaur.IsSick ? "Sick" : null,
                     FeedingTime = dinosaur.LastFed
                 };
-                DataAccessLayer.SaveDinosaur(zoneName, dinosaurEntity);
+                DataAccessLayer.SaveDinosaur(Db, zoneName, dinosaurEntity);
                 
                 
                 zoneFound = true;
@@ -146,7 +146,7 @@ public partial class ParkService : IParkService
         {
             if (zone.Value.ZoneCode == zoneName)
             {
-                var dinosaursInZone = DataAccessLayer.GetDinosaurs(zoneName);
+                var dinosaursInZone = DataAccessLayer.GetDinosaurs(Db, zoneName);
 
                 foreach (var dino in dinosaursInZone)
                 {
@@ -179,7 +179,7 @@ public partial class ParkService : IParkService
             
             foreach (var dinoCode in zoneEntry.Value.DinosaurCodes)
             {
-                var dinoEntity = DataAccessLayer.GetDinosaurByName(dinoCode);
+                var dinoEntity = DataAccessLayer.GetDinosaurByName(Db, dinoCode);
                 if (dinoEntity != null)
                 {
                     dinosaurs.Add(new Dinosaur
