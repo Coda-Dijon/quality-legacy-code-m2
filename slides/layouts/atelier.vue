@@ -4,6 +4,8 @@
 import { depot } from '../depot'
 
 const props = withDefaults(defineProps<{ mode?: string, enonce?: string, lien?: string, solution?: string }>(), { mode: 'À toi de jouer' })
+// Les étapes du carnet mènent toutes à leur fiche
+const etape = props.lien?.startsWith('remediation/')
 const [version, fichier] = props.solution?.split(':') ?? []
 const urlSolution = fichier ? `${depot}/blob/${version}/${fichier}` : import.meta.env.BASE_URL + version
 const empreinte = import.meta.env.BASE_URL + 'illustrations/empreinte.svg'
@@ -14,8 +16,8 @@ const empreinte = import.meta.env.BASE_URL + 'illustrations/empreinte.svg'
     <header>
       <span class="pancarte">{{ mode }}</span>
       <nav>
-        <a v-if="lien" :href="`${depot}/blob/main/${lien}`" target="_blank">{{ enonce ?? lien }} ↗</a>
-        <a v-if="solution" :href="urlSolution" :title="fichier ?? version" target="_blank" class="solution">Solution ↗</a>
+        <a v-if="lien" :href="`${depot}/blob/main/${lien}`" :class="{ bouton: etape }" target="_blank">{{ etape ? 'Remédiation' : enonce ?? lien }} ↗</a>
+        <a v-if="solution" :href="urlSolution" :title="fichier ?? version" target="_blank" class="bouton">Solution ↗</a>
       </nav>
     </header>
     <slot />
@@ -65,7 +67,7 @@ header nav {
 header a {
   font: 500 0.85rem 'Fira Code', monospace;
 }
-header a.solution {
+header a.bouton {
   padding: 0.35em 0.8em;
   border: 2px solid var(--nuit) !important;
   border-radius: 0.4rem;

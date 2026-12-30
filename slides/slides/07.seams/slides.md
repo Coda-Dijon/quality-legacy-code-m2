@@ -141,7 +141,6 @@ Le code s'efface, le **graphe** reste
 layout: atelier
 solution: carnet/05-mikado.html
 mode: Étape 5
-enonce: 05-mikado.html
 lien: remediation/05-mikado.md
 ---
 
