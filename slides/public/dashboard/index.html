@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Jurassic Code</title>
+<link rel="stylesheet" href="../carnet/carnet.css">
+<style>
+.tuile strong{display:block;font:700 2.4rem/1.1 "Josefin Sans",sans-serif}.tuile p{color:var(--gris);font-size:.92rem}
+.avant{color:var(--gris)}td.n{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><p class="fil">Jurassic Code</p><h1>Le dashboard du parc</h1><p id="quand"></p></header>
+<main>
+<p class="note" id="fictif" hidden><strong>Données fictives.</strong> Elles servent d'exemple : seules les mesures du code sont réelles.</p>
+<h2>La livraison (DORA)</h2>
+<div class="grille" id="dora"></div>
+<h2>L'équipe (SPACE)</h2>
+<div class="grille" id="space"></div>
+<h2>Le code, avant et après</h2>
+<div class="tab"><table><thead><tr><th>Indicateur</th><th>Départ</th><th>Aujourd'hui</th></tr></thead><tbody id="code"></tbody></table></div>
+<h2>Les releases</h2>
+<div class="tab"><table><thead><tr><th>Release</th><th>Date</th><th>Commits</th><th>Suite</th></tr></thead><tbody id="releases"></tbody></table></div>
+<h2>Ce que ces chiffres ne disent pas</h2>
+<ul><li>Une <strong>release</strong> n'est pas un déploiement : personne n'utilise peut-être la dernière</li><li>Quelques releases ne font pas une <strong>tendance</strong></li><li>Un taux d'échec bas peut vouloir dire que personne n'a déclaré les incidents</li><li>Le sondage donne un ressenti, à discuter. Il ne compare jamais des personnes</li></ul>
+</main>
+<script src="data.js"></script>
+<script>
+const { data } = window
+const el = id => document.getElementById(id)
+const nombre = (v, unite = '', d = 1) => v === null ? 'pas de donnée' : v.toLocaleString('fr-FR', { maximumFractionDigits: d }) + unite
+const taux = v => v === null ? 'pas de donnée' : nombre(v * 100, ' %', 0)
+const tuile = (titre, valeur, aide) => {
+  const t = document.createElement('div'); t.className = 'bloc tuile'
+  for (const [balise, texte] of [['h3', titre], ['strong', valeur], ['p', aide]]) t.appendChild(Object.assign(document.createElement(balise), { textContent: texte }))
+  return t
+}
+const ligne = (...cellules) => {
+  const tr = document.createElement('tr')
+  for (const c of cellules) tr.appendChild(Object.assign(document.createElement('td'), { textContent: c, className: 'n' }))
+  return tr
+}
+el('quand').textContent = 'Mesuré le ' + new Date(data.date).toLocaleDateString('fr-FR', { dateStyle: 'long' })
+el('fictif').hidden = !data.example
+el('dora').append(
+  tuile('Change lead time', nombre(data.dora.leadTimeHours, ' h'), 'médiane, du commit à la release'),
+  tuile('Deployment frequency', nombre(data.dora.releasesPerDay), 'releases par jour'),
+  tuile('Recovery time', nombre(data.dora.recoveryHours, ' h'), 'médiane, de l\'incident à la réparation'),
+  tuile('Change fail rate', taux(data.dora.failRate), 'des releases ont causé un incident'),
+  tuile('Rework rate', taux(data.dora.reworkRate), 'des releases réparent un incident'))
+el('space').append(
+  tuile('Satisfaction', nombre(data.space.satisfaction, ' / 5'), `« oserais-tu modifier ce code ? » Réponse la plus basse : ${nombre(data.space.lowest)}`),
+  tuile('Communication', nombre(data.space.firstReviewHours, ' h'), 'médiane, avant la première revue'),
+  tuile('Efficacité', nombre(data.space.pipelineMinutes, ' min'), 'médiane, durée du pipeline'))
+el('code').append(...data.code.map(c => ligne(c.nom, c.depart, c.actuel)))
+el('releases').append(...data.releases.map(r => {
+  const casse = data.incidents.some(i => i.release === r.tag), repare = data.incidents.some(i => i.fixedBy === r.tag)
+  return ligne(r.tag, new Date(r.date).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Paris' }), r.commits.length || '-', casse ? 'incident' : repare ? 'réparation' : '')
+}))
+</script>
+</body>
+</html>

@@ -114,6 +114,7 @@ public List<Trip> GetTripsByUser(User.User user)
 
 ---
 layout: atelier
+solution: 9b240ed5a95d0dcda96d4161fe48d1d943d7d573:katas/trip-service/TripServiceKata.Tests/TripServiceTest.cs
 mode: En binôme, sans IA
 enonce: K1, étapes 1 à 4
 lien: katas/trip-service/README.md
@@ -153,6 +154,7 @@ private class TestableTripService : TripService
 
 ---
 layout: atelier
+solution: correction/kata-1:katas/trip-service/TripServiceKata/Trip/TripService.cs
 mode: En binôme, sans IA
 enonce: K1, étapes 5 à 8
 lien: katas/trip-service/README.md

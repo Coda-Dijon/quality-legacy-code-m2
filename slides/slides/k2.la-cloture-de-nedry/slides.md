@@ -110,6 +110,7 @@ Chacun existe en version **Method** et en version **Class**. Laquelle choisir ? 
 
 ---
 layout: atelier
+solution: correction/kata-2:katas/nedry-fence/NedryFence/StormProtection.cs
 mode: En binôme, sans IA
 enonce: K2, étapes 1 et 2
 lien: katas/nedry-fence/README.md
@@ -173,6 +174,7 @@ public class StormProtection
 
 ---
 layout: atelier
+solution: correction/kata-2:katas/nedry-fence/NedryFence/TracedShutdown.cs
 mode: En binôme, sans IA
 enonce: K2, étapes 3 à 6
 lien: katas/nedry-fence/README.md

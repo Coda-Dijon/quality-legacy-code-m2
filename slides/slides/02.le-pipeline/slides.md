@@ -111,14 +111,14 @@ Avec des commits conventionnels (`feat:`, `fix:`), un outil peut écrire les not
 
 # On construit par étapes
 
-<Pipeline etapes="Build, Tests, Release, Lint" :actif="0" />
+<Pipeline etapes="Build, Tests, Release, Lint" :actif="$clicks" />
 
 <v-clicks>
 
 1. **Build** : le back, puis le front
 2. **Tests** : un test rouge doit bloquer
 3. **Release** : un tag, un changelog, l'API et le front en archives
-4. **Lint** : le front, et les messages de commit
+4. **Lint** : relire le code **sans l'exécuter**, pour repérer erreurs probables et écarts de style. Ici, le front (ESLint) et les messages de commit (commitlint)
 
 </v-clicks>
 
@@ -157,6 +157,7 @@ Réponse attendue : casser un test exprès, et vérifier que le pipeline devient
 
 ---
 layout: atelier
+solution: correction/module-2:.github/workflows/ci.yml
 ---
 
 # Publie ta v0.1.0

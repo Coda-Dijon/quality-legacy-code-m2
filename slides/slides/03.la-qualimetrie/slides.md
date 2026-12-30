@@ -67,6 +67,7 @@ Observe le code **pendant** qu'il s'exécute.
 
 ---
 layout: atelier
+solution: correction/module-3:.github/workflows/ci.yml
 ---
 
 # La photo de départ
@@ -274,6 +275,7 @@ Ce qu'on touche **s'améliore**, le reste attend.
 
 ---
 layout: atelier
+solution: carnet/photo-de-depart.html
 ---
 
 # Ta version 0 du dashboard

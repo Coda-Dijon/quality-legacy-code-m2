@@ -98,6 +98,7 @@ D'après [Notre IA et nous contre le legacy](https://youtu.be/dE_y8bVsNLc), Benj
 
 ---
 layout: atelier
+solution: carnet/04-strategie.html
 mode: Étape 4
 enonce: 04-strategie.html
 lien: remediation/04-strategie.md
@@ -116,6 +117,7 @@ Questions que l'agent devrait poser : interruption tolérée ? retour en arrièr
 
 ---
 layout: atelier
+solution: carnet/06-backlog.html
 mode: Étape 6
 enonce: 06-backlog.html
 lien: remediation/06-backlog.md
@@ -138,6 +140,7 @@ La V1 ne montre rien avant la fin : c'est ce que la V3 corrige.
 
 ---
 layout: atelier
+solution: carnet/07-plan.html
 mode: Étape 7, revue croisée
 enonce: 07-plan.html
 lien: remediation/07-plan.md
@@ -165,6 +168,7 @@ lien: remediation/07-plan.md
 
 ---
 layout: atelier
+solution: correction/module-9:src/JurassicCode/Relocation.cs
 mode: Étape 8
 enonce: 08-verification.html
 lien: remediation/08-verification.md
@@ -278,6 +282,7 @@ C'est la même leçon qu'avec la couverture : exécuté ne veut pas dire vérifi
 
 ---
 layout: atelier
+solution: carnet/09-kaizen.html
 mode: Étape 9
 enonce: 09-kaizen.html
 lien: remediation/09-kaizen.md

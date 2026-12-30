@@ -99,6 +99,7 @@ C'est la **loi de Goodhart** : une mesure qui devient un objectif cesse d'être 
 
 ---
 layout: atelier
+solution: dashboard/index.html
 ---
 
 # Complète ton dashboard

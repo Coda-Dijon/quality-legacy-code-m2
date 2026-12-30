@@ -54,6 +54,7 @@ bool CanSpeciesCoexist(string species1, string species2)
 
 ---
 layout: atelier
+solution: correction/module-8:src/JurassicCode/Cohabitation.cs
 ---
 
 # Livre la fonctionnalité

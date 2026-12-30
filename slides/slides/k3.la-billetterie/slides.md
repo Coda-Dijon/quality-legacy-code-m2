@@ -69,6 +69,7 @@ Les deux écarts sont visibles ici : `nb > 10`, et la ligne des résidents. Ne r
 
 ---
 layout: atelier
+solution: 3a76d06fb349b586b87aade62ef9830058d067e4:katas/ticket-office/TicketOffice.Tests/DoubleRunTest.cs
 mode: En binôme, sans IA
 enonce: K3, étapes 1 à 4
 lien: katas/ticket-office/README.md
@@ -188,6 +189,7 @@ Réponses de la direction :
 
 ---
 layout: atelier
+solution: correction/kata-3:katas/ticket-office/TicketOffice/DayPricing.cs
 mode: En binôme, sans IA
 enonce: K3, étapes 5 et 6
 lien: katas/ticket-office/README.md

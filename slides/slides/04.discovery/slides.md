@@ -203,6 +203,7 @@ seul le métier peut répondre
 
 ---
 layout: atelier
+solution: carnet/01-produit.html
 mode: Étape 1
 enonce: 01-produit.html
 lien: remediation/01-produit.md
@@ -263,6 +264,7 @@ Une **personne** regarde des informations, demande quelque chose, une **règle**
 
 ---
 layout: atelier
+solution: carnet/02-event-storming.html
 mode: Étape 2, avec la direction du parc
 enonce: 02-event-storming.html
 lien: remediation/02-event-storming.md
@@ -362,6 +364,7 @@ La version 1 fait un bon exercice : demander ce qui cloche avant de le dire.
 
 ---
 layout: atelier
+solution: carnet/03-technique.html
 mode: Étape 3
 enonce: 03-technique.html
 lien: remediation/03-technique.md

@@ -77,6 +77,7 @@ Puis, dans la zone, les questions de Feathers : quels sont les **points de chang
 
 ---
 layout: atelier
+solution: carnet/zone.html
 ---
 
 # Ta zone, sur une page

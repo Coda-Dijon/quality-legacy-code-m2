@@ -1,8 +1,11 @@
 <script setup lang="ts">
 // Les étudiants travaillent. `lien` : un chemin dans le dépôt
+// `solution` : « branche:chemin » sur GitHub, ou une page publiée avec les slides, comme carnet/zone.html
 import { depot } from '../depot'
 
-withDefaults(defineProps<{ mode?: string, enonce?: string, lien?: string }>(), { mode: 'À toi de jouer' })
+const props = withDefaults(defineProps<{ mode?: string, enonce?: string, lien?: string, solution?: string }>(), { mode: 'À toi de jouer' })
+const [version, fichier] = props.solution?.split(':') ?? []
+const urlSolution = fichier ? `${depot}/blob/${version}/${fichier}` : import.meta.env.BASE_URL + version
 const empreinte = import.meta.env.BASE_URL + 'illustrations/empreinte.svg'
 </script>
 
@@ -10,7 +13,10 @@ const empreinte = import.meta.env.BASE_URL + 'illustrations/empreinte.svg'
   <div class="slidev-layout atelier">
     <header>
       <span class="pancarte">{{ mode }}</span>
-      <a v-if="lien" :href="`${depot}/blob/main/${lien}`" target="_blank">{{ enonce ?? lien }} ↗</a>
+      <nav>
+        <a v-if="lien" :href="`${depot}/blob/main/${lien}`" target="_blank">{{ enonce ?? lien }} ↗</a>
+        <a v-if="solution" :href="urlSolution" :title="fichier ?? version" target="_blank" class="solution">Solution ↗</a>
+      </nav>
     </header>
     <slot />
     <img class="pas" :src="empreinte" alt="" />
@@ -50,7 +56,19 @@ header {
   margin-bottom: 1.6rem;
 }
 
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
 header a {
   font: 500 0.85rem 'Fira Code', monospace;
+}
+header a.solution {
+  padding: 0.35em 0.8em;
+  border: 2px solid var(--nuit) !important;
+  border-radius: 0.4rem;
+  color: var(--nuit);
 }
 </style>

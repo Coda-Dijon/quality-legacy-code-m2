@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notre zone : placer et déplacer un dinosaure · Jurassic Code</title>
+<link rel="stylesheet" href="carnet.css">
+</head>
+<body>
+<header><p class="fil">Où attaquer ?</p><h1>Notre zone : placer et déplacer un dinosaure</h1><p>Moins de 10 % du code, et la demande de la direction passe par là.</p></header>
+<main>
+<div class="grille" style="margin-top:1.5rem"><div class="bloc vert"><h3>Dedans</h3><ul><li><code>AddDinosaurToZone</code> et <code>MoveDinosaur</code> (<code>Class1.cs</code>)</li><li>ce qu'elles touchent dans <code>DataAccessLayer</code></li></ul></div><div class="bloc"><h3>Dehors, exprès</h3><ul><li><code>styled/index.ts</code> : le plus gros fichier, mais il change peu</li><li>la gestion des zones, l'habillage du front</li></ul></div></div>
+<h2>Pourquoi elle ?</h2>
+<div class="tab"><table><thead><tr><th>Critère</th><th>Preuve</th></tr></thead><tbody>
+<tr><td>Ça change souvent</td><td><code>Class1.cs</code> : 25 commits sur les 64 de l'historique du parc <span class="e prouve">prouvé</span></td></tr>
+<tr><td>C'est complexe</td><td>le moins bon score des hotspots, 8,41 : <em>Deep, Nested Complexity</em> dans CodeScene <span class="e prouve">prouvé</span></td></tr>
+<tr><td>Peu de gens le connaissent</td><td>son auteur principal, Dennis Nedry, ne contribue plus depuis juin <span class="e prouve">prouvé</span></td></tr>
+<tr><td>La demande passe par là</td><td>ajout et déplacement sont les deux portes d'entrée d'une zone <span class="e prouve">prouvé</span></td></tr>
+</tbody></table></div>
+<h2>Points de changement et d'observation</h2>
+<ul><li><strong>On change</strong> : juste avant <code>SaveDinosaur</code>, et avant l'entrée dans la zone d'arrivée</li><li><strong>On observe</strong> : par <code>GetAllZones</code>, qui restitue tout. Pas par <code>GetDinosaursInZone</code>, qui perd l'espèce</li></ul>
+<h2>Le risque accepté</h2>
+<p>Le dashboard garde sa propre règle de cohabitation, dans <code>ParkStatus.tsx</code>. Deux réponses différentes resteront possibles tant que la direction n'a pas tranché <span class="e demander">à demander</span></p>
+</main>
+</body>
+</html>

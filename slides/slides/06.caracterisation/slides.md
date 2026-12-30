@@ -80,6 +80,7 @@ Du legacy se tient souvent **par le haut** au début. On redescend la pyramide u
 
 ---
 layout: atelier
+solution: correction/module-6:src/JurassicCode.Tests/Characterization.cs
 ---
 
 # Caractérise ta zone
